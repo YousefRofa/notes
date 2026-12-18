@@ -1,0 +1,137 @@
+# Sequences and Series
+
+A sequence is a list of numbers; a series is what you get when you try to add up such a list forever. They sound similar, but a lot of the weirdness in analysis (like getting different answers by adding in a different order) lives only in series. These notes follow chapter 2 of Abbott.
+
+## 1. Sequences
+
+**Definition 2.2.1.** A **sequence** is a function whose domain is $\mathbb{N}$.
+
+That's it! It comes from the familiar picture of a sequence as an ordered list of real numbers: the function $a : \mathbb{N} \to \mathbb{R}$ just records "the $n$-th term is $a(n)$", and we write $a_n$ instead of $a(n)$ and $(a_n)$ for the whole sequence.
+
+Examples: $(1, \tfrac12, \tfrac13, \dots) = (\tfrac1n)_{n=1}^\infty$, $\ (a_n) = (-1)^n$, $\ a_1 = 2,\ a_{n+1} = \tfrac12(a_n + \tfrac{2}{a_n})$ (which converges to $\sqrt 2$).
+
+### 1.1 Convergence
+
+**Definition 2.2.3.** $(a_n)$ **converges** to $a$ if
+$$\forall\, \varepsilon > 0,\ \exists\, N \in \mathbb{N} : \quad n \ge N \implies |a_n - a| < \varepsilon.$$
+
+Read it as a game: you challenge me with a tolerance $\varepsilon$, however tiny. I win if I can find a point $N$ after which **every** term stays within $\varepsilon$ of $a$. Convergence means I can always win.
+
+**Example.** $\frac1n \to 0$. Given $\varepsilon > 0$, by the Archimedean property choose $N > \frac1\varepsilon$. Then $n \ge N$ gives $\left|\frac1n - 0\right| = \frac1n \le \frac1N < \varepsilon$. ✓
+
+Limits are unique (if $a_n \to a$ and $a_n \to b$, the terms can't be close to both once $\varepsilon < |a-b|/2$).
+
+### 1.2 Bounded sequences
+
+**Definition 2.3.1.** A sequence $(a_n)$ is **bounded** if
+$$\exists\, M > 0 : \quad |a_n| \le M \quad \text{for all } n \in \mathbb{N}.$$
+
+Geometrically, all the terms fit inside the interval $[-M, M]$.
+
+**Theorem 2.3.2. Every convergent sequence is bounded.**
+
+_Proof._ Let $a_n \to a$. Using $\varepsilon = 1$, there's $N$ with $|a_n - a| < 1$ for $n \ge N$, so $|a_n| < |a| + 1$ for those $n$. Only finitely many terms come before $N$. Let
+$$M = \max\{\, |a_1|, |a_2|, \dots, |a_{N-1}|,\ |a| + 1 \,\}.$$
+Then $|a_n| \le M$ for all $n$. $\blacksquare$
+
+The converse is false: $(-1)^n$ is bounded but doesn't converge. (It does have convergent _subsequences_, which is the Bolzano–Weierstrass theorem.)
+
+## 2. The Algebraic Limit Theorem (ALT)
+
+**Theorem 2.3.3.** Let $a_n \to a$ and $b_n \to b$. Then
+
+1. $c\,a_n \to ca$ for all $c \in \mathbb{R}$;
+2. $a_n + b_n \to a + b$;
+3. $a_n b_n \to ab$;
+4. $\dfrac{a_n}{b_n} \to \dfrac{a}{b}$, provided $b \neq 0$ (and $b_n \neq 0$).
+
+So limits play nicely with arithmetic.
+
+**Proof of 3** (the interesting one). Add and subtract a middle term:
+$$|a_nb_n - ab| = |a_nb_n - ab_n + ab_n - ab| \le |b_n|\,|a_n - a| + |a|\,|b_n - b|.$$
+$(b_n)$ converges so it's bounded, say $|b_n| \le M$. Given $\varepsilon > 0$, choose $N$ so that for $n \ge N$, $|a_n - a| < \frac{\varepsilon}{2M}$ and $|b_n - b| < \frac{\varepsilon}{2(|a|+1)}$. Then $|a_nb_n - ab| < \frac\varepsilon2 + \frac\varepsilon2 = \varepsilon$. $\blacksquare$
+
+### 2.1 Don't read the ALT backwards!
+
+The ALT says: **if** $(a_n)$ and $(b_n)$ converge, **then** $(a_nb_n)$ converges to $ab$. It does **not** say that if $(a_nb_n)$ converges then $(a_n)$ and $(b_n)$ converge.
+
+Counterexample: $a_n = 0$ and $b_n = n$ for all $n$. Then $a_nb_n = 0 \to 0$, but $(b_n)$ diverges.
+
+Same for sums: $a_n = n$ and $b_n = -n$ both diverge, but $a_n + b_n = 0$ converges.
+
+## 3. The Order Limit Theorem (OLT)
+
+**Theorem 2.3.4.** Let $a_n \to a$ and $b_n \to b$.
+
+1. If $a_n \ge 0$ for all $n$, then $a \ge 0$.
+2. If $a_n \le b_n$ for all $n$, then $a \le b$.
+3. If $c \le b_n$ for all $n$, then $c \le b$. Similarly, if $a_n \le c$ for all $n$, then $a \le c$.
+
+So limits preserve **non-strict** inequalities. (And "for all $n$" can be weakened to "for all $n$ past some point", since the start of a sequence never matters for its limit.)
+
+_Proof of 1._ Suppose $a < 0$. Take $\varepsilon = |a|$. For large $n$, $|a_n - a| < |a|$, which forces $a_n < a + |a| = 0$. Contradiction. Part 2 follows by applying part 1 to $b_n - a_n \to b - a$ (ALT), and part 3 is part 2 with a constant sequence. $\blacksquare$
+
+**Strict inequalities are not preserved.** $\frac1n > 0$ for every $n$, but $\lim \frac1n = 0$, which is not $> 0$. Limits can "land on the boundary".
+
+## 4. Series
+
+**Definition.** Given a sequence $(a_k)$, the **series** $\sum_{k=1}^\infty a_k$ is defined through its **partial sums**
+$$s_n = a_1 + a_2 + \cdots + a_n.$$
+The series converges to $A$ if the sequence $(s_n)$ converges to $A$, and then we write $\sum a_k = A$.
+
+So a series is secretly a sequence too, the sequence of partial sums. "Adding infinitely many numbers" means "take the limit of adding finitely many".
+
+**Examples.**
+
+- Geometric series: $\sum_{k=0}^\infty r^k = \frac1{1-r}$ for $|r| < 1$, and diverges for $|r| \ge 1$.
+- Harmonic series: $\sum \frac1k$ **diverges**, even though $\frac1k \to 0$. Group the terms: $1 + \frac12 + (\frac13 + \frac14) + (\frac15 + \cdots + \frac18) + \cdots \ge 1 + \frac12 + \frac12 + \frac12 + \cdots$.
+- $\sum \frac{1}{k^2}$ converges (to $\frac{\pi^2}{6}$, but just showing convergence is much easier).
+
+### 4.1 Sequences vs series: where the weirdness lives
+
+Adding two **sequences** is done index by index: $(a_n) + (b_n) = (a_n + b_n)$. Each term of one is paired with its corresponding term of the other, so nothing can go wrong. That's why $(n) + (-n) = (0)$ converges even though both pieces diverge, and nobody is surprised.
+
+Adding up the terms **of a series** is different: you're combining infinitely many numbers into one, and the order and grouping you use can matter. That's where paradoxes come from, see §6.
+
+## 5. The divergence test
+
+**Theorem (the $n$-th term / divergence test).** If $\sum a_k$ converges, then $a_k \to 0$.
+
+_Proof._ Let $s_n \to A$. Then $a_n = s_n - s_{n-1} \to A - A = 0$ by the ALT. $\blacksquare$
+
+It's usually used in the contrapositive form:
+
+> If $a_k \not\to 0$, then $\sum a_k$ diverges.
+
+For example $\sum \frac{k}{k+1}$ diverges because the terms tend to $1$, and $\sum (-1)^k$ diverges because the terms don't tend to anything.
+
+**The converse is false**: the harmonic series has $\frac1k \to 0$ but diverges. So $a_k \to 0$ is necessary for convergence but not sufficient. The test can only ever tell you "diverges", never "converges".
+
+## 6. Rearrangements: only a problem for conditional convergence
+
+**Definition.** $\sum a_k$ converges **absolutely** if $\sum |a_k|$ converges, and **conditionally** if $\sum a_k$ converges but $\sum |a_k|$ doesn't.
+
+The classic example is the alternating harmonic series, which converges conditionally (by the alternating series test):
+$$1 - \frac12 + \frac13 - \frac14 + \frac15 - \cdots = \ln 2.$$
+Now rearrange it: one positive term, then two negative terms:
+$$1 - \frac12 - \frac14 + \frac13 - \frac16 - \frac18 + \frac15 - \frac1{10} - \frac1{12} + \cdots$$
+Group each positive term with the negative term right after it: $(1 - \frac12) = \frac12$, $(\frac13 - \frac16) = \frac16$, $(\frac15 - \frac1{10}) = \frac1{10}$, … so the series becomes
+$$\frac12 - \frac14 + \frac16 - \frac18 + \frac1{10} - \cdots = \frac12\left(1 - \frac12 + \frac13 - \frac14 + \cdots\right) = \frac12 \ln 2.$$
+**Same terms, different order, half the answer.**
+
+What's going on: both the positive terms and the negative terms add up to $+\infty$ and $-\infty$ separately. The finite answer comes from a delicate cancellation between them, and reordering changes how the cancellation happens.
+
+**Theorem.** If $\sum a_k$ converges **absolutely**, then every rearrangement converges to the same sum.
+
+**Riemann rearrangement theorem.** If $\sum a_k$ converges **conditionally**, then for any $L \in \mathbb{R}$ (or $\pm\infty$) there is a rearrangement converging to $L$.
+
+So the issues with convergence due to rearranging terms **only happen when the convergence is conditional**. Absolutely convergent series behave like finite sums.
+
+## Summary
+
+- A sequence is a function $\mathbb{N} \to \mathbb{R}$; convergence is the $\varepsilon$–$N$ game.
+- Bounded: $|a_n| \le M$ for all $n$. Convergent $\Rightarrow$ bounded, not conversely.
+- ALT: limits respect $+, \cdot, \div$. Not backwards: $0 \cdot n \to 0$.
+- OLT: limits preserve $\le$, but not $<$.
+- A series converges if its partial sums do. Divergence test: convergence forces $a_k \to 0$ (necessary, not sufficient).
+- Rearranging can change the sum only for conditionally convergent series.
