@@ -51,6 +51,19 @@ So limits play nicely with arithmetic.
 $$|a_nb_n - ab| = |a_nb_n - ab_n + ab_n - ab| \le |b_n|\,|a_n - a| + |a|\,|b_n - b|.$$
 $(b_n)$ converges so it's bounded, say $|b_n| \le M$. Given $\varepsilon > 0$, choose $N$ so that for $n \ge N$, $|a_n - a| < \frac{\varepsilon}{2M}$ and $|b_n - b| < \frac{\varepsilon}{2(|a|+1)}$. Then $|a_nb_n - ab| < \frac\varepsilon2 + \frac\varepsilon2 = \varepsilon$. $\blacksquare$
 
+**Proof of 4.** By part 3, it's enough to show $\frac{1}{b_n} \to \frac1b$, because then $\frac{a_n}{b_n} = a_n \cdot \frac{1}{b_n} \to a \cdot \frac1b$. Start with
+$$\left|\frac{1}{b_n} - \frac1b\right| = \frac{|b - b_n|}{|b_n|\,|b|}.$$
+The numerator gets small, which is great. The danger is the denominator: if $|b_n|$ could get close to $0$, the fraction could blow up. So first I trap $|b_n|$ away from $0$.
+
+_Step 1: $|b_n| > \frac{|b|}{2}$ eventually._ Since $b \neq 0$, $\frac{|b|}{2} > 0$ is a legal $\varepsilon$, so there's $N_1$ with $|b_n - b| < \frac{|b|}2$ for $n \ge N_1$. By the reverse triangle inequality, for those $n$,
+$$|b_n| \ge |b| - |b - b_n| > |b| - \frac{|b|}{2} = \frac{|b|}{2}.$$
+
+_Step 2: finish._ For $n \ge N_1$ that gives $\frac{1}{|b_n|} < \frac{2}{|b|}$, so
+$$\left|\frac{1}{b_n} - \frac1b\right| < \frac{2}{|b|^2}\,|b_n - b|.$$
+Given $\varepsilon > 0$, choose $N_2$ with $|b_n - b| < \frac{\varepsilon |b|^2}{2}$ for $n \ge N_2$. Then for $n \ge \max\{N_1, N_2\}$, $\left|\frac{1}{b_n} - \frac1b\right| < \varepsilon$. $\blacksquare$
+
+Step 1 also explains the fine print "$b_n \neq 0$": once $n \ge N_1$, $b_n$ can't be $0$ anyway. So at most finitely many $b_n$ are zero, and throwing those terms away doesn't change any limit. Without $b \neq 0$ the whole thing collapses: $b_n = \frac1n \to 0$ but $\frac{1}{b_n} = n$ diverges.
+
 ### 2.1 Don't read the ALT backwards!
 
 The ALT says: **if** $(a_n)$ and $(b_n)$ converge, **then** $(a_nb_n)$ converges to $ab$. It does **not** say that if $(a_nb_n)$ converges then $(a_n)$ and $(b_n)$ converge.
