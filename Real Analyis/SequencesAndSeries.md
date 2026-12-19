@@ -34,7 +34,7 @@ _Proof._ Let $a_n \to a$. Using $\varepsilon = 1$, there's $N$ with $|a_n - a| <
 $$M = \max\{\, |a_1|, |a_2|, \dots, |a_{N-1}|,\ |a| + 1 \,\}.$$
 Then $|a_n| \le M$ for all $n$. $\blacksquare$
 
-The converse is false: $(-1)^n$ is bounded but doesn't converge. (It does have convergent _subsequences_, which is the Bolzano–Weierstrass theorem.)
+The converse is false: $(-1)^n$ is bounded but doesn't converge. (It does have convergent _subsequences_, which is the Bolzano–Weierstrass theorem, see [Monotone Sequences and Subsequences §2.2](MonotoneAndSubsequences.md).)
 
 ## 2. The Algebraic Limit Theorem (ALT)
 
