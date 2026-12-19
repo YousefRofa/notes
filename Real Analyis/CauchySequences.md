@@ -89,6 +89,74 @@ The Cauchy Criterion joins a family of results that all say "$\mathbb{R}$ has no
 
 All five fail in $\mathbb{Q}$, and the $\sqrt 2$ hole is the counterexample every time. In fact they're all equivalent ways of stating completeness, with one small caveat: to get back from NIP or the Cauchy Criterion to AoC, you also need to assume the Archimedean property (which AoC gives for free, [The Real Numbers §4.2](TheRealNumbers.md)).
 
+## 3. Payoff: convergence tests for series
+
+A series converges when its partial sums $s_n = a_1 + \cdots + a_n$ converge ([Sequences and Series §4](SequencesAndSeries.md)). For series I almost never know the sum in advance, so the Cauchy Criterion is exactly the right tool. This is the start of Abbott's section 2.7.
+
+### 3.1 Cauchy Criterion for series
+
+For $n > m$, the difference of two partial sums is a **block** of consecutive terms:
+$$s_n - s_m = a_{m+1} + a_{m+2} + \cdots + a_n.$$
+So applying §2 to $(s_n)$:
+
+**Cauchy Criterion for Series.** $\sum_{k=1}^\infty a_k$ converges if and only if
+$$\forall\, \varepsilon > 0,\ \exists\, N \in \mathbb{N} : \quad n > m \ge N \implies |a_{m+1} + a_{m+2} + \cdots + a_n| < \varepsilon.$$
+
+In words: **a series converges iff its tails can be made as small as I like, block by block.** No sum needs to be guessed.
+
+Quick sanity check: with $n = m + 1$ the block is a single term, so convergence forces $|a_{m+1}| < \varepsilon$ for all $m \ge N$, i.e. $a_k \to 0$. That's the divergence test ([Sequences and Series §5](SequencesAndSeries.md)) falling out for free. And the harmonic series fails the criterion for the reason in §1.1: the block from $N+1$ to $2N$ always adds up to at least $\frac12$.
+
+### 3.2 The Comparison Test
+
+**Comparison Test.** Suppose $0 \le a_k \le b_k$ for all $k$.
+
+1. If $\sum b_k$ converges, then $\sum a_k$ converges.
+2. If $\sum a_k$ diverges, then $\sum b_k$ diverges.
+
+Think of $\sum b_k$ as a ceiling: if the bigger series stays finite, the smaller one has no room to blow up.
+
+_Proof._ For $n > m$, every term is non-negative and $a_k \le b_k$, so
+$$|a_{m+1} + \cdots + a_n| = a_{m+1} + \cdots + a_n \le b_{m+1} + \cdots + b_n = |b_{m+1} + \cdots + b_n|.$$
+If $\sum b_k$ converges, then given $\varepsilon > 0$ the Cauchy Criterion gives $N$ making the right side $< \varepsilon$ whenever $n > m \ge N$; then the left side is $< \varepsilon$ too, so $\sum a_k$ satisfies the Cauchy Criterion and converges. Part 2 is the contrapositive of part 1. $\blacksquare$
+
+(Alternative proof: the partial sums of $\sum a_k$ are increasing and bounded by $\sum b_k$, so MCT does it, [Monotone Sequences and Subsequences §1.2](MonotoneAndSubsequences.md).)
+
+**Examples.**
+
+| Series                                   | Compare with                | Because                                                  | Verdict   |
+| ---------------------------------------- | --------------------------- | -------------------------------------------------------- | --------- |
+| $\sum \frac{1}{k^2 + k}$                 | $\sum \frac{1}{k^2}$        | $\frac{1}{k^2 + k} \le \frac{1}{k^2}$                    | converges |
+| $\sum \frac{\sin^2 k}{k^2}$              | $\sum \frac{1}{k^2}$        | $0 \le \sin^2 k \le 1$                                   | converges |
+| $\sum \frac{1}{\sqrt k}$                 | $\sum \frac1k$              | $\frac1k \le \frac{1}{\sqrt k}$                          | diverges  |
+| $\sum \frac{1}{2^k + k}$                 | $\sum \frac{1}{2^k}$        | $\frac{1}{2^k + k} \le \frac{1}{2^k}$                    | converges |
+
+The one thing to watch: the inequality has to point the **useful** way. Knowing $\frac{1}{k^2} \le \frac1k$ tells me nothing, since being smaller than a divergent series is no information at all.
+
+### 3.3 The Absolute Convergence Test
+
+**Absolute Convergence Test.** If $\sum |a_k|$ converges, then $\sum a_k$ converges.
+
+This is the fact quietly used in [Sequences and Series §6](SequencesAndSeries.md), where "absolutely convergent" is treated as a special kind of convergent.
+
+_Proof._ By the triangle inequality, for $n > m$,
+$$|a_{m+1} + \cdots + a_n| \le |a_{m+1}| + \cdots + |a_n|.$$
+Since $\sum |a_k|$ converges, the Cauchy Criterion makes the right side $< \varepsilon$ for $n > m \ge N$, hence the left side too. So $\sum a_k$ satisfies the Cauchy Criterion. $\blacksquare$
+
+Intuition: taking absolute values only makes cancellation impossible, which can only make things **worse**. If the series converges even with all the signs turned to $+$, putting some minus signs back in can't break it.
+
+**Example.** $\sum \frac{\sin k}{k^2}$ has terms of both signs in a messy pattern, so no alternating trick applies. But $\left|\frac{\sin k}{k^2}\right| \le \frac{1}{k^2}$, so $\sum \left|\frac{\sin k}{k^2}\right|$ converges by comparison, and then $\sum \frac{\sin k}{k^2}$ converges by this test.
+
+**The converse is false**, and that's the whole reason "conditional convergence" is a thing:
+
+| Series                                   | $\sum a_k$ converges? | $\sum \lvert a_k \rvert$ converges? |
+| ---------------------------------------- | --------------------- | ----------------------------------- |
+| $\sum \frac{(-1)^{k+1}}{k^2}$            | yes                   | yes (absolutely convergent)         |
+| $\sum \frac{(-1)^{k+1}}{k}$              | yes ($= \ln 2$)       | no (conditionally convergent)       |
+| $\sum \frac1k$                           | no                    | no                                  |
+| (impossible)                             | no                    | yes                                 |
+
+The last row is exactly what the test rules out.
+
 ## Summary
 
 - **Cauchy:** for every $\varepsilon > 0$, all terms past some $N$ are within $\varepsilon$ of each other. No limit is mentioned.
@@ -96,3 +164,4 @@ All five fail in $\mathbb{Q}$, and the $\sqrt 2$ hole is the counterexample ever
 - Convergent $\Rightarrow$ Cauchy (split $\varepsilon$ in half), and Cauchy $\Rightarrow$ bounded.
 - **Cauchy Criterion:** in $\mathbb{R}$, Cauchy $\iff$ convergent. Proof: bounded $\Rightarrow$ BW subsequence $\Rightarrow$ the huddled crowd follows it.
 - In $\mathbb{Q}$ there are Cauchy sequences with no limit (truncations of $\sqrt 2$). AoC, NIP, MCT, BW and the Cauchy Criterion are all faces of completeness.
+- **Series:** $\sum a_k$ converges iff blocks $a_{m+1} + \cdots + a_n$ get uniformly small. This gives the divergence test, the **Comparison Test** ($0 \le a_k \le b_k$) and the **Absolute Convergence Test** ($\sum \lvert a_k \rvert$ converges $\Rightarrow$ $\sum a_k$ converges, not conversely).
