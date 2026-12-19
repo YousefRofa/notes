@@ -61,10 +61,24 @@ The actual relationship is through **complements**:
 
 **Theorem 3.2.13.** A set is open if and only if its complement is closed.
 
+The idea: "every point of $O$ has breathing room inside $O$" is the same thing as "no point of $O$ can be snuck up on from $O^c$", and the second one says exactly that $O^c$ has no limit points sitting outside it.
+
+_Proof._ ($\Rightarrow$) Let $O$ be open, and let $x$ be a limit point of $O^c$. I want $x \in O^c$. Suppose not, so $x \in O$. Since $O$ is open there's $V_\varepsilon(x) \subseteq O$, which means $V_\varepsilon(x)$ contains **no** points of $O^c$ at all. That contradicts $x$ being a limit point of $O^c$. So $x \in O^c$, and $O^c$ contains all its limit points: it's closed.
+
+($\Leftarrow$) Let $O^c$ be closed, and let $x \in O$. Then $x \notin O^c$, and since $O^c$ contains all its limit points, $x$ is **not** a limit point of $O^c$. So some $V_\varepsilon(x)$ contains no point of $O^c$ other than possibly $x$ itself, and $x$ isn't in $O^c$ anyway. Hence $V_\varepsilon(x) \cap O^c = \emptyset$, i.e. $V_\varepsilon(x) \subseteq O$. So $O$ is open. $\blacksquare$
+
+Applying the theorem to $F = O^c$ gives the mirror version for free: **$F$ is closed iff $F^c$ is open** (because $(F^c)^c = F$). That's often the quickest way to check closedness:
+
+- $[0, 1]$ is closed, since $[0,1]^c = (-\infty, 0) \cup (1, \infty)$ is a union of open intervals, hence open.
+- $\mathbb{Z}$ is closed, since $\mathbb{Z}^c = \bigcup_{n \in \mathbb{Z}} (n, n+1)$ is open.
+- $[0, 1)$ is not closed, since its complement $(-\infty, 0) \cup [1, \infty)$ is not open (no room around $1$).
+
 ### 3.3 Unions and intersections
 
 - Any union of open sets is open; a **finite** intersection of open sets is open.
 - Any intersection of closed sets is closed; a **finite** union of closed sets is closed.
+
+The closed half follows from the open half by taking complements (De Morgan): $\left(\bigcap_\lambda F_\lambda\right)^c = \bigcup_\lambda F_\lambda^c$ is a union of open sets, so it's open, so $\bigcap_\lambda F_\lambda$ is closed. Same trick for finite unions.
 
 "Finite" matters: $\bigcap_n (-\tfrac1n, \tfrac1n) = \{0\}$ is not open, and $\bigcup_n [\tfrac1n, 1] = (0, 1]$ is not closed.
 
