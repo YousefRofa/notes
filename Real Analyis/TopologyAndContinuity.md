@@ -126,6 +126,16 @@ This is the most useful way to show something is **not** continuous: find one se
 
 **Example.** Dirichlet's function $g(x) = 1$ if $x \in \mathbb{Q}$, $0$ if $x \notin \mathbb{Q}$, is continuous **nowhere**. At a rational $c$, take irrationals $x_n \to c$ (they're dense): $g(x_n) = 0 \not\to 1 = g(c)$. At an irrational $c$, take rationals $x_n \to c$.
 
+**Counterexample to intuition: continuous at exactly one point.** It's tempting to think of continuity as a property of a whole stretch of the graph ("you can draw it without lifting your pen"). But the definition is **pointwise**, and here's a function that is continuous at $0$ and nowhere else:
+$$h(x) = x\,g(x) = \begin{cases} x & x \in \mathbb{Q}, \\ 0 & x \notin \mathbb{Q}. \end{cases}$$
+The graph is two "dotted" lines, $y = x$ over the rationals and $y = 0$ over the irrationals, and they cross only at the origin.
+
+_Continuous at $0$._ Here $h(0) = 0$, and in both cases $|h(x)| \le |x|$. So given $\varepsilon > 0$, take $\delta = \varepsilon$: if $|x - 0| < \delta$ then $|h(x) - h(0)| \le |x| < \varepsilon$. The two dotted lines are squeezed together near $0$, so $h$ has nowhere to jump.
+
+_Not continuous at $c \neq 0$._ By density pick rationals $x_n \to c$ and irrationals $y_n \to c$. Then $h(x_n) = x_n \to c$ while $h(y_n) = 0 \to 0$. Since $c \neq 0$, these two limits are different, so they can't **both** equal $h(c)$, and whichever sequence misses breaks the sequential criterion. $\blacksquare$
+
+So "continuous at $c$" really is about the single point $c$: it says nothing at all about any neighbouring point.
+
 Continuity also plays nicely with arithmetic, just like the ALT: sums, products, quotients (where defined) and compositions of continuous functions are continuous.
 
 ## Summary
