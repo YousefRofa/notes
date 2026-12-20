@@ -1,6 +1,6 @@
 # Groups
 
-A group is a set together with a way of combining its elements. We need to talk about what "a way of combining them" really means, percisely, we need to talk about the **Laws of Composition**, which I didn't find the need to create a seperate file to explain :)
+A group is a set together with a way of combining its elements. We need to talk about what "a way of combining them" really means. Precisely, we need to talk about the **Laws of Composition**, which I didn't find the need to create a separate file to explain :)
 
 ## 1. Laws of composition
 
@@ -9,7 +9,7 @@ $$X \times X \to X, \qquad (a, b) \mapsto a \ast b.$$
 
 It takes two elements of $X$ and returns one element of $X$.
 
-The codomain here is important, The definition requires $a \ast b$ to land back in $X$. This is called **closure**, and it is built into the phrase "law of composition" rather than being a separate axiom.
+The codomain here is important: the definition requires $a \ast b$ to land back in $X$. This is called **closure**, and it is built into the phrase "law of composition" rather than being a separate axiom.
 
 Examples:
 
@@ -24,10 +24,10 @@ A law $\ast$ on $X$ is
 - **associative** if $(a \ast b) \ast c = a \ast (b \ast c)$ for all $a, b, c \in X$;
 - **commutative** if $a \ast b = b \ast a$ for all $a, b \in X$.
 
-These are independent properties. Matrix multiplication and composition of map, for example, are associative but **not** commutative.
+These are independent properties. Matrix multiplication and composition of maps, for example, are associative but **not** commutative.
 Are there any sets that have an operation that are commutative but not associative?
 
-Ofcourse! an example that I like is rock–paper–scissors, we can define $\{R, P, S\}$, and let the operation $a \ast b$ be the winner of $a$ vs $b$, (with $a \ast a = a$, which is both winning or losing lol)
+Of course! An example that I like is rock–paper–scissors, we can define $\{R, P, S\}$, and let the operation $a \ast b$ be the winner of $a$ vs $b$, (with $a \ast a = a$, which is both winning or losing lol)
 
 Here it's clearly commutative, the winner doesn't depend on order (if we were to create a multiplication table, it would be symmetric). But it's not associative: $(R \ast P) \ast S = P \ast S = S$, but $R \ast (P \ast S) = R \ast S = R$.
 
@@ -85,7 +85,7 @@ $$(ab)^{-1} = b^{-1}a^{-1}.$$
 
 _Proof._ $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = a \cdot 1 \cdot a^{-1} = aa^{-1} = 1$, and similarly $(b^{-1}a^{-1})(ab) = 1$. $\blacksquare$
 
-The order reverses, think of putting on socks then shoes; to undo it you remove the shoes first. When the law is not commutative, $a^{-1}b^{-1}$ is generally the **wrong**.
+The order reverses, think of putting on socks then shoes; to undo it you remove the shoes first. When the law is not commutative, $a^{-1}b^{-1}$ is generally **wrong**.
 
 Anyhow, invertibility is exactly what lets you cancel. If $a$ is invertible and $ab = ac$, multiply on the left by $a^{-1}$ to get $b = c$. Without invertibility this fails: in $(\mathbb{Z}, \cdot)$, $0 \cdot 2 = 0 \cdot 3$ but $2 \neq 3$.
 
@@ -113,14 +113,14 @@ Closure is part of "law of composition", so it isn't listed separately. If the l
 | ---------------------------------------------------------- | -------- |
 | $\{1\}$, the trivial group                                 | $1$      |
 | $\{1, -1\}$ under multiplication                           | $2$      |
-| $S_n$, the symmetric group (in §6)                         | $n!$     |
+| $S_n$, the symmetric group (in §7)                         | $n!$     |
 | $(\mathbb{Z}, +)$, $\mathbb{R}^\times$, $GL_n(\mathbb{R})$ | infinite |
 
 **Do not confuse with the order of an element.** For $g \in G$, the order of $g$, written $|g|$, is the smallest $n \geq 1$ with $g^n = 1$ (or $\infty$ if there is none). $|G|$ counts elements of the group; $|g|$ counts how many times you must apply $g$ to get back to $1$. They are related though, for finite $G$, $|g|$ always divides $|G|$ (Lagrange's theorem, later), but they are different numbers. In $S_3$, which has order 6, the elements have orders 1, 2 and 3.
 
 ## 6. Matrix groups
 
-### The general linear group $GL_n$
+### 6.1 The general linear group $GL_n$
 
 **Definition (Artin 2.2.4).**
 $$GL_n = \{\, n \times n \text{ invertible matrices } A \,\}$$
