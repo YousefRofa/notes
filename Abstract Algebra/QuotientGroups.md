@@ -154,3 +154,52 @@ Some comments, because each row is telling a little story:
 - **Absolute value.** A nonzero complex number is "a length times a direction". Quotienting by the unit circle forgets the direction and keeps the length.
 - **The plane.** This is the "look at the plane from below" picture of [Homomorphisms §5.1](Homomorphisms.md), now stated as an isomorphism.
 - **$\mathbb{R}/\mathbb{Z}$.** Here's my favourite. In $\mathbb{R}/\mathbb{Z}$, two reals are the same if they differ by an integer, so you only keep the fractional part, and $0.99 + 0.02 = 0.01$. That is the real line **wrapped around a circle** of circumference $1$, and the theorem says it's literally the unit circle under multiplication of complex numbers.
+
+## 4. Using the theorem: what can a homomorphism look like?
+
+The theorem says the image of $\varphi$ is a copy of $G/\ker\varphi$. So once you know the normal subgroups of $G$, you know every possible image, before writing down a single map.
+
+### 4.1 The size of the image divides both orders
+
+**Corollary.** If $G$ and $G'$ are finite and $\varphi : G \to G'$ is a homomorphism, then $|\operatorname{im}\varphi|$ divides both $|G|$ and $|G'|$. In particular, if $\gcd(|G|, |G'|) = 1$, then $\varphi$ is trivial.
+
+_Proof._ By the theorem, $|\operatorname{im}\varphi| = |G/\ker\varphi| = |G|/|\ker\varphi|$, which divides $|G|$. Also $\operatorname{im}\varphi$ is a subgroup of $G'$ ([Homomorphisms §3](Homomorphisms.md)), so its order divides $|G'|$ by [Lagrange](Lagrange.md). If the gcd is $1$, the image has order $1$, so everything goes to $1'$. $\blacksquare$
+
+**Example.** Every homomorphism $C_5 \to S_3$ is trivial, since $\gcd(5, 6) = 1$. Sanity check: a nontrivial one would send a generator to an element of order $5$ (its order divides $5$ and isn't $1$), and $S_3$ has no such element. ✓
+
+### 4.2 Every homomorphism out of $S_3$
+
+**Step 1: the normal subgroups of $S_3$.** The kernel must be normal ([Homomorphisms §8](Homomorphisms.md)). Lagrange says subgroups of $S_3$ have order $1, 2, 3$ or $6$, and we listed them all in [Groups §8.7](Groups.md). The ones of order $1$ and $6$ are normal, and so is $A_3$ ([Homomorphisms §7.1](Homomorphisms.md)). None of the three of order $2$ are, because conjugating by $x$ moves each reflection to a different one:
+
+| Subgroup       | Conjugate by $x$                     | Still inside? |
+| -------------- | ------------------------------------ | ------------- |
+| $\{1, y\}$     | $xyx^{-1} = x^2y$                    | no            |
+| $\{1, xy\}$    | $x(xy)x^{-1} = x^2(yx^2) = x^3y = y$ | no            |
+| $\{1, x^2y\}$  | $x(x^2y)x^{-1} = yx^2 = xy$          | no            |
+
+(These use $x^{-1} = x^2$ and $yx^2 = xy$ from [Groups §8.4](Groups.md).) Geometrically: rotating the triangle carries each mirror axis to a different axis, so no single reflection "looks the same from every point of view".
+
+So the normal subgroups of $S_3$ are exactly $\{1\}$, $A_3$ and $S_3$.
+
+**Step 2: read off the images.**
+
+| $\ker\varphi$ | $\lvert\operatorname{im}\varphi\rvert = 6/\lvert\ker\varphi\rvert$ | $\operatorname{im}\varphi \cong$ | What $\varphi$ is                                          |
+| ------------- | ------------------------------------------------------------------ | -------------------------------- | ---------------------------------------------------------- |
+| $S_3$         | $1$                                                                | trivial group                    | the trivial map                                            |
+| $A_3$         | $2$                                                                | $S_3/A_3 \cong C_2$              | "rotation or reflection?", i.e. the sign, up to renaming   |
+| $\{1\}$       | $6$                                                                | $S_3$                            | injective: a copy of $S_3$ sitting inside $G'$             |
+
+**Consequences, all without computing a single map:**
+
+- **No homomorphism from $S_3$ onto $C_3$.** That would need a kernel of order $2$, and there's no normal one. In fact every homomorphism $S_3 \to C_3$ is trivial: the image has order $1$, $2$ or $6$, and must also divide $3$.
+- **$S_3$ has no quotient of order $3$**, even though $3$ divides $6$. (Compare the warning in [Lagrange §3](Lagrange.md): divisors of $|G|$ don't automatically show up.)
+- **Any homomorphism $S_3 \to G'$ into an abelian group $G'$ has $A_3$ inside its kernel.** The image is abelian, so it can't be all of $S_3$ (which isn't abelian), so the kernel is $A_3$ or $S_3$. An abelian group can only "see" whether you rotated or reflected, never which rotation.
+
+## Summary
+
+- Coset multiplication $(aN)(bN) = abN$ is well-defined **exactly** when $N$ is normal.
+- Then the cosets form the quotient group $G/N$, with identity $N$, inverses $a^{-1}N$, and $\lvert G/N \rvert = \lvert G \rvert / \lvert N \rvert$.
+- $\pi : G \to G/N$ is a surjective homomorphism with kernel $N$, so normal subgroups are exactly kernels.
+- **First Isomorphism Theorem:** $G/\ker\varphi \cong \operatorname{im}\varphi$ via $aK \mapsto \varphi(a)$.
+- Examples: $GL_n/SL_n \cong \mathbb{R}^\times$, $S_n/A_n \cong C_2$, $\mathbb{Z}/n\mathbb{Z} \cong C_n$, $\mathbb{R}/\mathbb{Z} \cong$ the circle.
+- $\lvert\operatorname{im}\varphi\rvert$ divides $\lvert G \rvert$ and $\lvert G' \rvert$; knowing the normal subgroups of $G$ tells you every possible image.
