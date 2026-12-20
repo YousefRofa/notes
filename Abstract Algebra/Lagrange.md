@@ -92,6 +92,34 @@ Three disjoint pairs covering all six elements. ✓
 
 And the subgroup orders we found in [Groups §8.7](Groups.md) are $1, 2, 3, 6$, all divisors of 6. ✓
 
+### 3.2 Why $A_4$ has no subgroup of order 6
+
+I claimed above that the converse of Lagrange fails for $A_4$. Here's the proof, it's short and kind of cute.
+
+$A_4$ is the group of even permutations of $\{1, 2, 3, 4\}$, and $|A_4| = 4!/2 = 12$. Its elements:
+
+| Type                  | Elements                                                     | How many |
+| --------------------- | ------------------------------------------------------------ | -------- |
+| identity              | $e$                                                          | $1$      |
+| double transpositions | $(1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3)$                 | $3$      |
+| 3-cycles              | $(1\,2\,3), (1\,3\,2), (1\,2\,4), (1\,4\,2), (1\,3\,4), (1\,4\,3), (2\,3\,4), (2\,4\,3)$ | $8$      |
+
+(For the 3-cycles: choose which of the 4 numbers is fixed, then one of 2 directions for the other three, $4 \cdot 2 = 8$.)
+
+**Lemma.** If $H$ is a subgroup of $G$ with $[G:H] = 2$, then $g^2 \in H$ for every $g \in G$.
+
+_Proof._ If $g \in H$, then $g^2 \in H$ by closure. If $g \notin H$, there are only two cosets, $H$ and $gH$, and $g^2$ is in one of them. If $g^2 \in gH$, then $g^2 = gh$ for some $h \in H$, and cancelling $g$ gives $g = h \in H$, a contradiction. So $g^2 \in H$. $\blacksquare$
+
+**Proposition.** $A_4$ has no subgroup of order $6$.
+
+_Proof._ Suppose $H \le A_4$ with $|H| = 6$. Then $[A_4 : H] = 12/6 = 2$, so the lemma applies. Let $\sigma$ be any 3-cycle. Then $\sigma^3 = e$, so
+$$\sigma = \sigma^4 = (\sigma^2)^2 \in H.$$
+So all $8$ three-cycles are in $H$, together with $e$. That's at least $9$ elements in a group of order $6$. Contradiction! $\blacksquare$
+
+> The intuition: an index-2 subgroup has to swallow every square, and in $A_4$ every 3-cycle is a square (of its own square). There are just too many 3-cycles to fit in half the group.
+
+So $6 \mid 12$ but there's no subgroup of order $6$: Lagrange only goes one way.
+
 ## 4. Corollaries (where Lagrange really earns its keep)
 
 **Corollary 1. The order of an element divides the order of the group.** Since $|x| = |\langle x \rangle|$ ([Cyclic Groups §1.1](CyclicGroups.md)) and $\langle x \rangle$ is a subgroup.
