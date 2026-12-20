@@ -260,7 +260,7 @@ Check with $S_3$:
 
 (For the right cosets of $\{1, y\}$: $Hx = \{x, yx\} = \{x, x^2y\}$ and $Hx^2 = \{x^2, yx^2\} = \{x^2, xy\}$.)
 
-So for a normal subgroup, "shift on the left" and "shift on the right" give the same tiling of the group. That's what later lets us turn the set of cosets itself into a group (the quotient group $G/N$).
+So for a normal subgroup, "shift on the left" and "shift on the right" give the same tiling of the group. That's what lets us turn the set of cosets itself into a group, the quotient group $G/N$ (see [Quotient Groups §2](QuotientGroups.md)).
 
 ---
 
@@ -285,7 +285,7 @@ That's the whole proof, 1 line lol. But here's why it makes sense:
 
 And this gives a slick proof that $\{1, y\}$ is **not** the kernel of any homomorphism out of $S_3$: it's not normal!
 
-> Coming up: the converse is also true. Every normal subgroup is the kernel of some homomorphism, namely the map $G \to G/N$, $g \mapsto gN$. So "normal subgroup" and "kernel of a homomorphism" are really the same idea. :)
+> The converse is also true. Every normal subgroup is the kernel of some homomorphism, namely the map $G \to G/N$, $g \mapsto gN$ ([Quotient Groups §2.1](QuotientGroups.md)). So "normal subgroup" and "kernel of a homomorphism" are really the same idea. :)
 
 ---
 

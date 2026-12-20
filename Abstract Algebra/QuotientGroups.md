@@ -47,3 +47,65 @@ $$(n g^{-1})N = (nN)(g^{-1}N) = (1N)(g^{-1}N) = g^{-1}N,$$
 and $ng^{-1}N = g^{-1}N$ means $(g^{-1})^{-1}\,ng^{-1} = gng^{-1} \in N$. $\blacksquare$
 
 > So "the cosets of $N$ can be multiplied" and "$N$ is normal" are the same statement. That's the real reason normal subgroups get a special name.
+
+## 2. The quotient group $G/N$
+
+**Definition.** Let $N$ be a normal subgroup of $G$. The **quotient group** $G/N$ is the set of left cosets of $N$, with the law
+$$(aN)(bN) = abN.$$
+
+**Theorem.** $G/N$ is a group, and if $G$ is finite, $|G/N| = [G:N] = \dfrac{|G|}{|N|}$.
+
+_Proof._ The law is well-defined by §1.2, and every axiom is inherited from $G$ by computing with representatives:
+
+| Axiom         | Check                                                              |
+| ------------- | ------------------------------------------------------------------ |
+| Associativity | $(aN \cdot bN)\, cN = (ab)c\,N = a(bc)\,N = aN\,(bN \cdot cN)$      |
+| Identity      | $N = 1N$, since $1N \cdot aN = aN = aN \cdot 1N$                    |
+| Inverses      | $(aN)^{-1} = a^{-1}N$, since $aN \cdot a^{-1}N = 1N = a^{-1}N \cdot aN$ |
+
+The elements of $G/N$ are the cosets, so there are $[G:N]$ of them, which is $|G|/|N|$ by [Lagrange](Lagrange.md). $\blacksquare$
+
+Notice that the identity of $G/N$ is the coset $N$ itself, the one piece of the partition that was already a subgroup ([Lagrange §2.1](Lagrange.md)).
+
+### 2.1 Every normal subgroup is a kernel
+
+There's a map that comes for free, the **canonical map** (or projection)
+$$\pi : G \to G/N, \qquad a \mapsto aN.$$
+It's a homomorphism, because $\pi(ab) = abN = (aN)(bN) = \pi(a)\pi(b)$; that's literally how we defined the law. It's surjective, since every coset $aN$ is $\pi(a)$. And its kernel is
+$$\ker\pi = \{\, a : aN = N \,\} = N,$$
+because $aN = N \iff a \in N$.
+
+So **every normal subgroup is the kernel of some homomorphism**. Together with [Homomorphisms §8](Homomorphisms.md) (every kernel is normal), "normal subgroup" and "kernel" are the same idea seen from two sides.
+
+> The intuition for $\pi$: it's a pair of glasses that makes everything in $N$ invisible. Two elements look the same through the glasses exactly when they differ by something in $N$, i.e. when they're in the same coset.
+
+### 2.2 Examples
+
+| $G$            | $N$                    | $G/N$                                                         |
+| -------------- | ---------------------- | ------------------------------------------------------------- |
+| $\mathbb{Z}$   | $n\mathbb{Z}$          | $\mathbb{Z}/n\mathbb{Z}$, the integers with addition mod $n$  |
+| $S_3$          | $A_3 = \{1, x, x^2\}$  | two elements: rotations and reflections                       |
+| $\mathbb{R}^2$ | the $y$-axis           | the vertical lines, added by adding their $x$-coordinates     |
+| any $G$        | $G$                    | one element, the trivial group                                |
+| any $G$        | $\{1\}$                | each coset is $\{a\}$, so $G/\{1\}$ is just $G$ again          |
+
+**$\mathbb{Z}/4\mathbb{Z}$, checking well-definedness by hand.** $\mathbb{Z}$ is abelian, so every subgroup is normal and the quotient always exists. (In additive notation, cosets are written $a + N$.) Let's add the classes of $3$ and $2$:
+$$(3 + 4\mathbb{Z}) + (2 + 4\mathbb{Z}) = 5 + 4\mathbb{Z} = 1 + 4\mathbb{Z}.$$
+Now use different names for the same two classes, $7 \in 3 + 4\mathbb{Z}$ and $-2 \in 2 + 4\mathbb{Z}$:
+$$(7 + 4\mathbb{Z}) + (-2 + 4\mathbb{Z}) = 5 + 4\mathbb{Z}.$$
+Same answer. ✓ This is exactly "clock arithmetic": $3$ o'clock plus $2$ hours on a 4-hour clock is $1$ o'clock, no matter how many full laps you add in.
+
+**$S_3/A_3$.** The cosets are $A_3$ (the rotations) and $yA_3 = \{y, xy, x^2y\}$ (the reflections), from [Homomorphisms §5.5](Homomorphisms.md). The table:
+
+| $\cdot$  | $A_3$    | $yA_3$   |
+| -------- | -------- | -------- |
+| $A_3$    | $A_3$    | $yA_3$   |
+| $yA_3$   | $yA_3$   | $A_3$    |
+
+The bottom-right entry is $yA_3 \cdot yA_3 = y^2A_3 = A_3$. So $S_3/A_3 \cong C_2$, and the table is the familiar rule
+
+> rotation $\cdot$ rotation $=$ rotation, rotation $\cdot$ reflection $=$ reflection, reflection $\cdot$ reflection $=$ rotation,
+
+which is the same as even $+$ even $=$ even, even $+$ odd $=$ odd, odd $+$ odd $=$ even. The quotient forgot _which_ rotation or reflection you had and kept only _what kind_.
+
+**Why we can't do $S_3/\{1, y\}$.** $\{1, y\}$ isn't normal, and §1.1 showed exactly how the multiplication breaks. There's no group "$S_3/\{1,y\}$".
