@@ -68,7 +68,7 @@ $$|x^k| = \frac{n}{\gcd(n,k)} = \frac{n}{\gcd(n,r)}.$$
 
 _Proof._ If $S = \{0\}$, take $n = 0$. Otherwise $S$ contains a nonzero integer, and with it its negative, so it contains a positive integer. Let $n$ be the smallest positive element of $S$. Then $\mathbb{Z}n \subseteq S$ by closure. Conversely, take $a \in S$ and divide: $a = qn + r$ with $0 \le r < n$. Then $r = a - qn \in S$, and since $n$ was the smallest positive element, $r = 0$. So $a \in \mathbb{Z}n$. $\blacksquare$
 
-So in $\mathbb{Z}$, every subgroup is cyclic. (In fact every subgroup of any cyclic group is cyclic.)
+So in $\mathbb{Z}$, every subgroup is cyclic. (In fact every subgroup of any cyclic group is cyclic, see §3.2.)
 
 ### 3.1 What $\mathbb{Z}a + \mathbb{Z}b = \mathbb{Z}d$ means
 
@@ -89,6 +89,39 @@ In each direction you choose some of the numbers freely, and the others then dep
 **Why $d = \gcd(a,b)$.** Since $a, b \in \mathbb{Z}d$, $d$ divides both. And since $d \in \mathbb{Z}a + \mathbb{Z}b$, we can write $d = ra + sb$; any common divisor of $a$ and $b$ divides the right side, so it divides $d$. So $d$ is a common divisor that every common divisor divides, which is exactly the gcd.
 
 > **Bonus (Bézout for free):** $\gcd(a, b) = ra + sb$ for some integers $r, s$. For example $\gcd(12, 30) = 6 = 3 \cdot 12 - 1 \cdot 30$.
+
+### 3.2 Subgroups of any cyclic group
+
+Now we can upgrade the theorem from $\mathbb{Z}$ to every cyclic group, by pulling back along the "take $k$ steps" map from [Homomorphisms §3.1](Homomorphisms.md).
+
+**Theorem.** Let $G = \langle x \rangle$ be cyclic.
+
+1. Every subgroup $H$ of $G$ is cyclic: $H = \langle x^m \rangle$ for some $m \ge 0$.
+2. If $|x| = n$, then for each divisor $d$ of $n$ there is **exactly one** subgroup of order $d$, namely $\langle x^{n/d} \rangle$, and there are no others.
+
+_Proof._ (1) Let $\varphi : \mathbb{Z} \to G$, $k \mapsto x^k$. It's a homomorphism, and it's surjective because $G = \langle x \rangle$. Set
+$$S = \{\, k \in \mathbb{Z} : x^k \in H \,\}.$$
+This is a subgroup of $\mathbb{Z}$: $0 \in S$ since $x^0 = 1 \in H$; if $k, l \in S$ then $x^{k+l} = x^kx^l \in H$ and $x^{-k} = (x^k)^{-1} \in H$. By the theorem above, $S = \mathbb{Z}m$ for some $m \ge 0$. Every element of $H$ is $x^k$ for some $k$ (surjectivity), and that $k$ lies in $S$, so
+$$H = \{\, x^k : k \in S \,\} = \{\, x^{jm} : j \in \mathbb{Z} \,\} = \langle x^m \rangle.$$
+
+(2) Suppose $|H| = d$. Since $x^n = 1 \in H$, we have $n \in S = \mathbb{Z}m$, so $m \ne 0$ and $m \mid n$. By §2,
+$$d = |H| = |x^m| = \frac{n}{\gcd(n, m)} = \frac{n}{m},$$
+so $m = n/d$ and $H = \langle x^{n/d} \rangle$. So the order of $H$ pins down $H$ completely. Conversely, $\langle x^{n/d} \rangle$ does have order $\dfrac{n}{\gcd(n, n/d)} = \dfrac{n}{n/d} = d$, so it exists. $\blacksquare$
+
+**Example: the subgroups of $C_{12} = \langle x \rangle$.** One for each divisor of $12$:
+
+| Order $d$ | Subgroup $\langle x^{12/d} \rangle$ | Elements                              |
+| --------- | ----------------------------------- | ------------------------------------- |
+| $1$       | $\langle x^{12} \rangle$            | $\{1\}$                               |
+| $2$       | $\langle x^6 \rangle$               | $\{1, x^6\}$                          |
+| $3$       | $\langle x^4 \rangle$               | $\{1, x^4, x^8\}$                     |
+| $4$       | $\langle x^3 \rangle$               | $\{1, x^3, x^6, x^9\}$                |
+| $6$       | $\langle x^2 \rangle$               | $\{1, x^2, x^4, x^6, x^8, x^{10}\}$   |
+| $12$      | $\langle x \rangle$                 | all of $C_{12}$                       |
+
+Notice $\langle x^{10} \rangle$ isn't a new subgroup: $\lvert x^{10} \rvert = 12/\gcd(12, 10) = 6$, so it's the order-6 one, $\langle x^2 \rangle$, again. Different generators, same subgroup.
+
+**Why this is a great test for "not cyclic".** $C_6$ has exactly one subgroup of order $2$. But $S_3$ has three ([Groups §8.7](Groups.md)), so $S_3$ can't be cyclic, a second proof on top of "no element has order 6". Same with $V_4$: it has three subgroups of order 2, $\{1, a\}, \{1, b\}, \{1, c\}$, while $C_4$ has only $\{1, x^2\}$.
 
 ## 4. Groups of order 2, 3 and 4
 
