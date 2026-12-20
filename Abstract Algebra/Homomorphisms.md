@@ -24,7 +24,7 @@ I like to think of it as a **translator** between two languages. If you say "$a$
 If the laws are written additively, the condition just changes its outfit. For example if $G$ is additive and $G'$ is multiplicative, it reads $\varphi(a + b) = \varphi(a)\varphi(b)$ (hi, exponential function!)
 
 
-When a homomorphism only promises to respect multiplication. It turns out it then respects the identity and inverses also for free.
+A homomorphism only promises to respect multiplication, but it turns out it then respects the identity and inverses for free.
 
 **Proposition:** If $\varphi : G \to G'$ is a homomorphism, then
 
@@ -37,7 +37,7 @@ _Proof._ (1) $\varphi(1) = \varphi(1 \cdot 1) = \varphi(1)\varphi(1)$. Now cance
 
 Also by induction, $\varphi(a^n) = \varphi(a)^n$ for every integer $n$.
 
-### Some Examples
+## 2. Some examples
 
 | Homomorphism                                                                                | Why it works                                       |
 | ------------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -67,7 +67,7 @@ _Proof._
 - **Identity.** $1' = \varphi(1)$.
 - **Inverses.** $\varphi(a)^{-1} = \varphi(a^{-1})$. $\blacksquare$
 
-### The image of $n \mapsto a^n$ is the cyclic group $\langle a \rangle$
+### 3.1 The image of $n \mapsto a^n$ is the cyclic group $\langle a \rangle$
 
 Fix an element $a \in G$ and define
 $$\varphi : \mathbb{Z}^+ \to G, \qquad n \mapsto a^n.$$
@@ -129,7 +129,7 @@ So two elements look the same to $\varphi$ exactly when they "differ by" somethi
 
 That's a really nice shortcut: to check a homomorphism is one-to-one, you only need to check what goes to $1$, not compare every pair. E.g. $\exp$ is injective because only $0$ goes to $1$.
 
-"$b$ differs from $a$ by something in the kernel" means $b = ak$ for some $k \in K$. The set of all such $b$ is our next object.
+"$b$ differs from $a$ by something in the kernel" means $b = ak$ for some $k \in K$, where $K = \ker\varphi$. The set of all such $b$ is our next object.
 
 ## 5. Left cosets
 
@@ -138,7 +138,7 @@ $$aH = \{\, ah : h \in H \,\}.$$
 
 In words: take the whole subgroup $H$ and multiply every element by $a$ on the left. It's "$H$, shifted by $a$".
 
-Keep in mind that a coset is usually NOT a group, as it does not contain the element.
+Keep in mind that a coset is usually NOT a group: unless $a \in H$, the coset $aH$ does not contain the identity element.
 
 ### 5.1 The picture: parallel lines
 
@@ -184,7 +184,7 @@ This works for **any** subgroup $H$, not only kernels:
 
 So the cosets tile $G$ like floor tiles, all the same size, no overlaps, no gaps. If $G$ is finite this immediately gives
 $$|G| = (\text{number of cosets}) \times |H|,$$
-so **$|H|$ divides $|G|$**. That's Lagrange's theorem, coming soon.
+so **$|H|$ divides $|G|$**. That's Lagrange's theorem, see [Lagrange](Lagrange.md).
 
 Useful fact: $aH = bH \iff a^{-1}b \in H$. (Same logic as §4.1.) In particular $aH = H \iff a \in H$.
 
