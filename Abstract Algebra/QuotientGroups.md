@@ -109,3 +109,48 @@ The bottom-right entry is $yA_3 \cdot yA_3 = y^2A_3 = A_3$. So $S_3/A_3 \cong C_
 which is the same as even $+$ even $=$ even, even $+$ odd $=$ odd, odd $+$ odd $=$ even. The quotient forgot _which_ rotation or reflection you had and kept only _what kind_.
 
 **Why we can't do $S_3/\{1, y\}$.** $\{1, y\}$ isn't normal, and §1.1 showed exactly how the multiplication breaks. There's no group "$S_3/\{1,y\}$".
+
+## 3. The First Isomorphism Theorem
+
+Here's the payoff. A homomorphism $\varphi$ collapses each coset of its kernel to one point of the image ([Homomorphisms §5.3](Homomorphisms.md)). The quotient $G/\ker\varphi$ also collapses each coset of the kernel to one point. So they should be the same group, and they are.
+
+**Theorem (First Isomorphism Theorem).** Let $\varphi : G \to G'$ be a homomorphism with kernel $K$. Then
+$$\bar\varphi : G/K \to \operatorname{im}\varphi, \qquad aK \mapsto \varphi(a)$$
+is a well-defined isomorphism. In short,
+$$\boxed{\,G/\ker\varphi \;\cong\; \operatorname{im}\varphi\,}$$
+
+_Proof._ Everything rests on [Homomorphisms §4.1](Homomorphisms.md) together with the coset rule $aK = bK \iff a^{-1}b \in K$:
+$$aK = bK \iff a^{-1}b \in K \iff \varphi(a) = \varphi(b).$$
+
+- **Well-defined** is the "$\Rightarrow$" direction: if two names $a, b$ give the same coset, they give the same value $\varphi(a) = \varphi(b)$.
+- **Injective** is the "$\Leftarrow$" direction: if $\bar\varphi(aK) = \bar\varphi(bK)$, then $aK = bK$.
+- **Homomorphism:** $\bar\varphi(aK \cdot bK) = \bar\varphi(abK) = \varphi(ab) = \varphi(a)\varphi(b) = \bar\varphi(aK)\,\bar\varphi(bK)$.
+- **Surjective onto $\operatorname{im}\varphi$:** every element of the image is some $\varphi(a) = \bar\varphi(aK)$. $\blacksquare$
+
+I love how the one equivalence does double duty: read left to right it's well-definedness, read right to left it's injectivity.
+
+**The factorisation picture.** Since $\bar\varphi(\pi(a)) = \bar\varphi(aK) = \varphi(a)$, every homomorphism splits as
+$$G \xrightarrow{\ \pi\ } G/K \xrightarrow{\ \bar\varphi\ } \operatorname{im}\varphi \hookrightarrow G'$$
+i.e. "collapse the kernel" (surjective), then "rename" (an isomorphism), then "include" (injective). All the information loss happens in the first step, and the kernel is exactly what gets lost.
+
+### 3.1 Examples
+
+In each row, find the kernel and the image, and the theorem hands you an isomorphism for free:
+
+| Homomorphism $\varphi$                                                        | Kernel                               | Image                     | Conclusion                                                        |
+| ----------------------------------------------------------------------------- | ------------------------------------ | ------------------------- | ----------------------------------------------------------------- |
+| $\det : GL_n(\mathbb{R}) \to \mathbb{R}^\times$                               | $SL_n(\mathbb{R})$                   | $\mathbb{R}^\times$       | $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^\times$       |
+| $\operatorname{sign} : S_n \to \{\pm 1\}$, $n \ge 2$                          | $A_n$                                | $\{\pm 1\}$               | $S_n/A_n \cong C_2$                                               |
+| $\mathbb{Z} \to G$, $k \mapsto a^k$, with $\lvert a \rvert = n$               | $n\mathbb{Z}$                        | $\langle a \rangle$       | $\mathbb{Z}/n\mathbb{Z} \cong \langle a \rangle$                  |
+| $\lvert\cdot\rvert : \mathbb{C}^\times \to \mathbb{R}^\times$                 | the unit circle $U$                  | $\mathbb{R}_{>0}$         | $\mathbb{C}^\times/U \cong \mathbb{R}_{>0}$                       |
+| $\mathbb{R}^2 \to \mathbb{R}$, $(x, y) \mapsto x$                             | the $y$-axis                         | $\mathbb{R}$              | $\mathbb{R}^2/(y\text{-axis}) \cong \mathbb{R}$                   |
+| $(\mathbb{R}, +) \to \mathbb{C}^\times$, $\theta \mapsto e^{2\pi i\theta}$    | $\mathbb{Z}$                         | $U$                       | $\mathbb{R}/\mathbb{Z} \cong U$                                   |
+
+Some comments, because each row is telling a little story:
+
+- **$\det$.** It's onto $\mathbb{R}^\times$ because $\det \operatorname{diag}(a, 1, \dots, 1) = a$. So "invertible matrices, up to volume-preserving ones" is just "the nonzero reals". The quotient remembers only the scaling factor.
+- **$\operatorname{sign}$.** It's onto because a transposition has sign $-1$. Comparing orders gives $|S_n|/|A_n| = 2$, so $|A_n| = \dfrac{n!}{2}$: exactly half the permutations are even. For $n = 3$ that's the $S_3/A_3$ table from §2.2.
+- **Powers of $a$.** Every cyclic group of order $n$ is isomorphic to $\mathbb{Z}/n\mathbb{Z}$. This is the clean reason we could talk about "the" cyclic group $C_n$ in [Cyclic Groups §1.1](CyclicGroups.md).
+- **Absolute value.** A nonzero complex number is "a length times a direction". Quotienting by the unit circle forgets the direction and keeps the length.
+- **The plane.** This is the "look at the plane from below" picture of [Homomorphisms §5.1](Homomorphisms.md), now stated as an isomorphism.
+- **$\mathbb{R}/\mathbb{Z}$.** Here's my favourite. In $\mathbb{R}/\mathbb{Z}$, two reals are the same if they differ by an integer, so you only keep the fractional part, and $0.99 + 0.02 = 0.01$. That is the real line **wrapped around a circle** of circumference $1$, and the theorem says it's literally the unit circle under multiplication of complex numbers.
