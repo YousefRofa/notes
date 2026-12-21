@@ -78,9 +78,15 @@ Applying the theorem to $F = O^c$ gives the mirror version for free: **$F$ is cl
 - Any union of open sets is open; a **finite** intersection of open sets is open.
 - Any intersection of closed sets is closed; a **finite** union of closed sets is closed.
 
+_Proof of the open half._ **Unions:** let $x \in \bigcup_\lambda O_\lambda$. Then $x \in O_{\lambda_0}$ for some $\lambda_0$, and since $O_{\lambda_0}$ is open there's $V_\varepsilon(x) \subseteq O_{\lambda_0} \subseteq \bigcup_\lambda O_\lambda$. The breathing room $x$ had inside one set still works inside the bigger union.
+
+**Finite intersections:** let $x \in O_1 \cap \cdots \cap O_n$. Each $O_i$ is open, so there's $\varepsilon_i > 0$ with $V_{\varepsilon_i}(x) \subseteq O_i$. Let $\varepsilon = \min\{\varepsilon_1, \dots, \varepsilon_n\}$, which is $> 0$ because it's the minimum of **finitely many** positive numbers. Then $V_\varepsilon(x) \subseteq V_{\varepsilon_i}(x) \subseteq O_i$ for every $i$, so $V_\varepsilon(x) \subseteq O_1 \cap \cdots \cap O_n$. $\blacksquare$
+
 The closed half follows from the open half by taking complements (De Morgan): $\left(\bigcap_\lambda F_\lambda\right)^c = \bigcup_\lambda F_\lambda^c$ is a union of open sets, so it's open, so $\bigcap_\lambda F_\lambda$ is closed. Same trick for finite unions.
 
 "Finite" matters: $\bigcap_n (-\tfrac1n, \tfrac1n) = \{0\}$ is not open, and $\bigcup_n [\tfrac1n, 1] = (0, 1]$ is not closed.
+
+You can see exactly where the proof breaks in the first example. At $x = 0$, the biggest radius that fits inside $(-\tfrac1n, \tfrac1n)$ is $\varepsilon_n = \tfrac1n$, and with infinitely many sets I'd need a single $\varepsilon \le \tfrac1n$ for **every** $n$. The only candidate would be $\inf_n \tfrac1n = 0$, which isn't a legal radius. The breathing room shrinks to nothing.
 
 ## 4. Functional limits
 
