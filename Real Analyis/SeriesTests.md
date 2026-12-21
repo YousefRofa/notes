@@ -31,3 +31,36 @@ _Gluing._ Given $\varepsilon > 0$, choose $N_1$ with $|s_{2n} - S| < \varepsilon
 The even sums climb ($0.5,\ 0.583,\ 0.617, \dots$), the odd sums fall ($1,\ 0.833,\ 0.783, \dots$), and $\ln 2$ is trapped in between. This is the series that converges only conditionally, the one that can be rearranged to give a different sum ([Sequences and Series §6](SequencesAndSeries.md)): the Absolute Convergence Test can't see it, since $\sum \frac1n$ diverges, but this test can.
 
 Both hypotheses are doing work. Without $a_n \to 0$ the divergence test kills the series (e.g. $1 - 1 + 1 - 1 + \cdots$), and the "decreasing" part is what makes the brackets in the proof non-negative.
+
+## 2. The Cauchy Condensation Test
+
+To show the harmonic series diverges, I grouped its terms into blocks of length $1, 2, 4, 8, \dots$ ([Sequences and Series §4](SequencesAndSeries.md)). That trick turns into a general test for series with decreasing terms.
+
+**Cauchy Condensation Test.** Let $(b_n)$ be decreasing with $b_n \ge 0$. Then $\sum_{n=1}^\infty b_n$ converges if and only if
+$$\sum_{k=0}^\infty 2^k b_{2^k} = b_1 + 2b_2 + 4b_4 + 8b_8 + \cdots$$
+converges.
+
+The idea: since the terms decrease, every term in the block $b_{2^k}, \dots, b_{2^{k+1}-1}$ is squeezed between $b_{2^{k+1}}$ and $b_{2^k}$, so the whole block (which has $2^k$ terms) is roughly $2^k b_{2^k}$. Only the dyadic samples matter.
+
+_Proof._ Write $s_n = b_1 + \cdots + b_n$ and $t_k = b_1 + 2b_2 + \cdots + 2^k b_{2^k}$. Both series have non-negative terms, so each converges iff its partial sums are bounded ([Monotone Sequences and Subsequences §1.2](MonotoneAndSubsequences.md)).
+
+($\Leftarrow$) Suppose $t_k \le M$ for all $k$. Given $n$, pick $k$ with $n \le 2^{k+1} - 1$. Group $s_{2^{k+1}-1}$ into blocks starting at powers of $2$; the block starting at $b_{2^j}$ has $2^j$ terms, each $\le b_{2^j}$:
+$$s_n \le s_{2^{k+1}-1} = b_1 + (b_2 + b_3) + (b_4 + \cdots + b_7) + \cdots + (b_{2^k} + \cdots + b_{2^{k+1}-1}) \le b_1 + 2b_2 + 4b_4 + \cdots + 2^k b_{2^k} = t_k \le M.$$
+
+($\Rightarrow$) Suppose $s_n \le M$ for all $n$. Now group into blocks **ending** at powers of $2$; the block ending at $b_{2^j}$ has $2^{j-1}$ terms, each $\ge b_{2^j}$:
+$$s_{2^k} = b_1 + b_2 + (b_3 + b_4) + (b_5 + \cdots + b_8) + \cdots + (b_{2^{k-1}+1} + \cdots + b_{2^k}) \ge b_1 + b_2 + 2b_4 + 4b_8 + \cdots + 2^{k-1} b_{2^k}.$$
+The right side is $\frac12 b_1 + \frac12 t_k \ge \frac12 t_k$, so $t_k \le 2 s_{2^k} \le 2M$. $\blacksquare$
+
+**Example: $p$-series.** For $p > 0$, $b_n = \frac{1}{n^p}$ is decreasing and positive, and the condensed series is
+$$\sum_{k=0}^\infty 2^k \cdot \frac{1}{(2^k)^p} = \sum_{k=0}^\infty \left(2^{1-p}\right)^k,$$
+a geometric series with ratio $2^{1-p}$. It converges iff $2^{1-p} < 1$, i.e. iff $p > 1$. (For $p \le 0$ the terms don't even tend to $0$.) So
+
+| Series                         | $p$          | Condensed ratio $2^{1-p}$ | Verdict   |
+| ------------------------------ | ------------ | ------------------------- | --------- |
+| $\sum \frac{1}{\sqrt n}$       | $\frac12$    | $\sqrt 2$                 | diverges  |
+| $\sum \frac1n$                 | $1$          | $1$                       | diverges  |
+| $\sum \frac{1}{n^2}$           | $2$          | $\frac12$                 | converges |
+
+> $\displaystyle\sum_{n=1}^\infty \frac{1}{n^p}$ converges if and only if $p > 1$.
+
+For $p = 1$ the condensed series is $1 + 1 + 1 + \cdots$, which is exactly the harmonic grouping argument again. And this gives a whole family of comparison targets for the Comparison Test ([Cauchy Sequences §3.2](CauchySequences.md)) in one go.
