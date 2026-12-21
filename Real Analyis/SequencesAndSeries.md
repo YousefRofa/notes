@@ -19,7 +19,15 @@ Read it as a game: you challenge me with a tolerance $\varepsilon$, however tiny
 
 **Example.** $\frac1n \to 0$. Given $\varepsilon > 0$, by the Archimedean property choose $N > \frac1\varepsilon$. Then $n \ge N$ gives $\left|\frac1n - 0\right| = \frac1n \le \frac1N < \varepsilon$. ✓
 
-Limits are unique (if $a_n \to a$ and $a_n \to b$, the terms can't be close to both once $\varepsilon < |a-b|/2$).
+**Limits are unique.** If $a_n \to a$ and $a_n \to b$, then $a = b$.
+
+The picture: if $a \neq b$, I can draw two neighbourhoods around them that don't overlap. The tail of the sequence would have to live in both at once, which is impossible.
+
+_Proof._ Suppose $a \neq b$ and let $\varepsilon = \frac{|a - b|}{2} > 0$. Choose $N_1$ with $|a_n - a| < \varepsilon$ for $n \ge N_1$, and $N_2$ with $|a_n - b| < \varepsilon$ for $n \ge N_2$. Taking $n = \max\{N_1, N_2\}$, both hold, so by the triangle inequality
+$$|a - b| \le |a - a_n| + |a_n - b| < \varepsilon + \varepsilon = |a - b|,$$
+and a number can't be strictly less than itself. So $a = b$. $\blacksquare$
+
+This is what earns us the right to write **the** limit, $\lim a_n$, as a single number. For example, $(-1)^n$ has terms equal to $1$ and terms equal to $-1$ arbitrarily far out, and no number $a$ is strictly within distance $1$ of both (they're $2$ apart, so $|1 - a| + |a + 1| \ge 2$). So with $\varepsilon = 1$ no tail stays within $\varepsilon$ of any single $a$: it doesn't converge to $1$, to $-1$, or to anything else.
 
 ### 1.2 Bounded sequences
 
