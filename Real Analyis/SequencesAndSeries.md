@@ -132,7 +132,7 @@ For example $\sum \frac{k}{k+1}$ diverges because the terms tend to $1$, and $\s
 
 **Definition.** $\sum a_k$ converges **absolutely** if $\sum |a_k|$ converges, and **conditionally** if $\sum a_k$ converges but $\sum |a_k|$ doesn't. (Absolute convergence really does imply convergence, which is the Absolute Convergence Test: see [Cauchy Sequences §3.3](CauchySequences.md).)
 
-The classic example is the alternating harmonic series, which converges conditionally (by the alternating series test):
+The classic example is the alternating harmonic series, which converges conditionally (by the alternating series test, [Series Tests §1](SeriesTests.md)):
 $$1 - \frac12 + \frac13 - \frac14 + \frac15 - \cdots = \ln 2.$$
 Now rearrange it: one positive term, then two negative terms:
 $$1 - \frac12 - \frac14 + \frac13 - \frac16 - \frac18 + \frac15 - \frac1{10} - \frac1{12} + \cdots$$
