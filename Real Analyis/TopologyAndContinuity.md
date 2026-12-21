@@ -100,6 +100,17 @@ Two things to notice:
 $$\forall\, \varepsilon > 0,\ \exists\, \delta > 0 : \quad |x - c| < \delta \text{ and } x \in A \implies |f(x) - f(c)| < \varepsilon.$$
 $f$ is continuous on $A$ if it's continuous at every point of $A$.
 
+**Example: $f(x) = x^2$ is continuous at every $c \in \mathbb{R}$.** The game: you hand me $\varepsilon$, I have to find a $\delta$. Scratch work first. Factor
+$$|x^2 - c^2| = |x - c|\,|x + c|.$$
+The factor $|x - c|$ is the one I control with $\delta$. The other factor $|x + c|$ isn't small, but I only need it to be **bounded**: if I promise $\delta \le 1$, then $|x - c| < 1$ gives $|x| < |c| + 1$, so $|x + c| \le |x| + |c| < 2|c| + 1$.
+
+_Proof._ Given $\varepsilon > 0$, let
+$$\delta = \min\left\{1,\ \frac{\varepsilon}{2|c| + 1}\right\}.$$
+If $|x - c| < \delta$, then $|x - c| < 1$, so $|x + c| < 2|c| + 1$ by the scratch work, and also $|x - c| < \frac{\varepsilon}{2|c| + 1}$. Multiplying,
+$$|x^2 - c^2| = |x - c|\,|x + c| < \frac{\varepsilon}{2|c| + 1} \cdot (2|c| + 1) = \varepsilon. \qquad \blacksquare$$
+
+Notice that $\delta$ depends on $c$ as well as on $\varepsilon$: the parabola gets steeper as $|c|$ grows, so further out I need a smaller window to keep $x^2$ within $\varepsilon$ of $c^2$. For instance with $\varepsilon = 1$ my recipe gives $\delta = \frac13$ at $c = 1$ but only $\delta = \frac1{201}$ at $c = 100$. Whether one $\delta$ could work for every $c$ at once is a genuinely different question (for $x^2$ on all of $\mathbb{R}$, it can't).
+
 ### 5.1 Limit vs continuity: the domain issue
 
 One of the important differences between the two definitions:
