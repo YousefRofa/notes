@@ -37,3 +37,32 @@ Write $C_2 = \{0, 1\}$ under addition mod 2, with $0$ = "switch off" and $1$ = "
 _Proof._ For any element, $(i, j) + (i, j) = (2i, 2j) = (0, 0)$, so every non-identity element has order $2$. In [Cyclic Groups §4.3](CyclicGroups.md) we showed that a group of order $4$ in which every non-identity element has order $2$ has a forced multiplication table, namely that of $V_4$. Explicitly, $a = (1, 0)$, $b = (0, 1)$, $c = (1, 1)$, and indeed $a + b = c$. $\blacksquare$
 
 > So a product of two cyclic groups does **not** have to be cyclic: $C_2 \times C_2$ has order $4$ but no element of order $4$, so it isn't $C_4$. When exactly *is* $C_m \times C_n$ cyclic? That's the next section.
+
+## 2. When is $C_m \times C_n$ cyclic?
+
+**Lemma.** If $a \in G$ and $a' \in G'$ have finite orders, then $|(a, a')| = \operatorname{lcm}(|a|, |a'|)$.
+
+_Proof._ Powers are taken coordinatewise, $(a, a')^k = (a^k, a'^k)$. This is $(1, 1')$ exactly when $a^k = 1$ **and** $a'^k = 1'$, i.e. when $|a|$ divides $k$ and $|a'|$ divides $k$, i.e. when $\operatorname{lcm}(|a|, |a'|)$ divides $k$. The smallest such $k \ge 1$ is the lcm itself. $\blacksquare$
+
+Intuition: two clocks ticking side by side are both back at $12$ only at a common multiple of their periods.
+
+**Proposition.** $C_m \times C_n$ is cyclic (and so $\cong C_{mn}$) if and only if $\gcd(m, n) = 1$.
+
+_Proof._ Let $x$ generate $C_m$ and $y$ generate $C_n$. Every element is $(x^i, y^j)$, and $|x^i|$ divides $m$, $|y^j|$ divides $n$ (both are orders of elements, see [Cyclic Groups §2](CyclicGroups.md)). So by the lemma, the order of every element divides $\operatorname{lcm}(m, n)$.
+
+- If $\gcd(m, n) = 1$, then $(x, y)$ has order $\operatorname{lcm}(m, n) = mn = |C_m \times C_n|$, so $(x, y)$ generates the whole group.
+- If $d = \gcd(m, n) > 1$, then every element has order dividing $\operatorname{lcm}(m, n) = \dfrac{mn}{d} < mn$, so nothing has order $mn$, and the group isn't cyclic.
+
+Finally, a cyclic group of order $mn$ is $\cong C_{mn}$ ([Quotient Groups §3.1](QuotientGroups.md)). $\blacksquare$
+
+**Example: $C_2 \times C_3 \cong C_6$.** In additive notation $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$, walk along the multiples of $(1, 1)$:
+
+| $k$ | $k \cdot (1, 1)$ | $k$ | $k \cdot (1, 1)$ |
+| --- | ---------------- | --- | ---------------- |
+| $1$ | $(1, 1)$         | $4$ | $(0, 1)$         |
+| $2$ | $(0, 2)$         | $5$ | $(1, 2)$         |
+| $3$ | $(1, 0)$         | $6$ | $(0, 0)$         |
+
+All six elements show up before we return to $(0, 0)$, so $(1, 1)$ has order $6$. The isomorphism is $k \mapsto (k \bmod 2,\ k \bmod 3)$: knowing $k$ mod $6$ is the same as knowing it mod $2$ and mod $3$. That's the Chinese Remainder Theorem in disguise!
+
+> Non-examples: $C_2 \times C_2 \not\cong C_4$ (§1.1), and $C_2 \times C_4 \not\cong C_8$, since every element has order dividing $\operatorname{lcm}(2, 4) = 4$.
