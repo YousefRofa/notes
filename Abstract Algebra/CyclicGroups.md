@@ -171,7 +171,7 @@ So **there are exactly two groups of order 4**, and they're different because $C
 | $C_4$ | $\langle (1\,2\,3\,4) \rangle = \{e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2)\}$ | rotations of a square |
 | $V_4$ | $\{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$ | symmetries of a (non-square) rectangle |
 
-Another copy of $V_4$ is $\{e, (1\,2), (3\,4), (1\,2)(3\,4)\}$: "swap the first pair, swap the second pair, or both". This is the model I find easiest to remember: two independent light switches. Each switch flipped twice does nothing, and flipping $a$ then $b$ is the same as $c$ = "flip both". In product notation, $V_4 \cong C_2 \times C_2$.
+Another copy of $V_4$ is $\{e, (1\,2), (3\,4), (1\,2)(3\,4)\}$: "swap the first pair, swap the second pair, or both". This is the model I find easiest to remember: two independent light switches. Each switch flipped twice does nothing, and flipping $a$ then $b$ is the same as $c$ = "flip both". In product notation, $V_4 \cong C_2 \times C_2$ (see [Product Groups §1.1](ProductGroups.md)).
 
 For the rectangle: the three non-identity symmetries are the horizontal reflection, the vertical reflection, and the $180°$ rotation. Doing both reflections gives the rotation. There's no $90°$ rotation because the rectangle isn't a square, and that is exactly the missing element of order 4.
 
