@@ -73,9 +73,37 @@ An isomorphism from $G$ to **itself** is an _automorphism_. The identity map is 
 $$\varphi_g(a) = gag^{-1},$$
 is a homomorphism ($gabg^{-1} = gag^{-1}\,gbg^{-1}$) with inverse $\varphi_{g^{-1}}$. These are the _inner automorphisms_. In an abelian group they're all trivial, since $gag^{-1} = a$. (Conjugation shows up again in [Homomorphisms §6](Homomorphisms.md).)
 
+### 6.1 Automorphisms of a cyclic group
+
+So an abelian group has no interesting inner automorphisms. Does it have any interesting automorphisms at all? For cyclic groups we can list every one of them.
+
+**Proposition.** Let $C_n = \langle x \rangle$. The automorphisms of $C_n$ are exactly the maps
+$$\sigma_k(x^i) = x^{ki}, \qquad \text{with } 1 \le k \le n,\ \gcd(k, n) = 1.$$
+So $C_n$ has exactly $\phi(n)$ automorphisms, where $\phi$ is Euler's totient (no relation to the homomorphism $\varphi$!).
+
+_Proof._ **Only these.** An automorphism $\sigma$ is pinned down by $\sigma(x)$, since $\sigma(x^i) = \sigma(x)^i$. And $\sigma(x)$ must have order $n$ (§4: isomorphisms preserve orders), so $\sigma(x) = x^k$ with $\gcd(k, n) = 1$ by the corollary in [Cyclic Groups §2](CyclicGroups.md).
+
+**All of these work.** Fix $k$ with $\gcd(k, n) = 1$.
+
+- _Well-defined:_ if $x^i = x^j$ then $n \mid i - j$, so $n \mid ki - kj$ and $x^{ki} = x^{kj}$.
+- _Homomorphism:_ $\sigma_k(x^i x^j) = x^{k(i+j)} = x^{ki} x^{kj}$.
+- _Bijective:_ the image contains $x^k$, which generates $C_n$, so $\sigma_k$ is onto. A surjection from a finite set to itself is a bijection. $\blacksquare$
+
+**Example: $C_5$.** Here $k \in \{1, 2, 3, 4\}$, so four automorphisms. Watch where each sends the four non-identity elements:
+
+| $\sigma_k$ | $x$     | $x^2$   | $x^3$   | $x^4$   |
+| ---------- | ------- | ------- | ------- | ------- |
+| $\sigma_1$ | $x$     | $x^2$   | $x^3$   | $x^4$   |
+| $\sigma_2$ | $x^2$   | $x^4$   | $x$     | $x^3$   |
+| $\sigma_3$ | $x^3$   | $x$     | $x^4$   | $x^2$   |
+| $\sigma_4$ | $x^4$   | $x^3$   | $x^2$   | $x$     |
+
+Composing them multiplies the exponents: $\sigma_k \circ \sigma_l = \sigma_{kl}$ (with $kl$ read mod $5$). So $\sigma_2$ has order $4$, because its powers are $\sigma_2, \sigma_4, \sigma_8 = \sigma_3, \sigma_{16} = \sigma_1$. That means the automorphisms of $C_5$ form a copy of $C_4$. And $\sigma_4$ is just inversion, $x^i \mapsto x^{-i}$, which is an automorphism of **every** abelian group.
+
 ## Summary
 
 - Isomorphism = bijective homomorphism; its inverse is automatically a homomorphism.
 - $\cong$ is an equivalence relation on groups.
 - Isomorphisms preserve order of the group, orders of elements, abelian-ness and cyclicity.
+- The automorphisms of $C_n$ are $x \mapsto x^k$ with $\gcd(k, n) = 1$, so there are $\phi(n)$ of them.
 - To prove non-isomorphic: find a disagreeing invariant ($V_4$ vs $C_4$, $\mathbb{R}^\times$ vs $\mathbb{R}^+$, $\mathbb{Z}$ vs $\mathbb{Q}$).
