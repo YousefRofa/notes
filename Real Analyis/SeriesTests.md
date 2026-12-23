@@ -64,3 +64,24 @@ a geometric series with ratio $2^{1-p}$. It converges iff $2^{1-p} < 1$, i.e. if
 > $\displaystyle\sum_{n=1}^\infty \frac{1}{n^p}$ converges if and only if $p > 1$.
 
 For $p = 1$ the condensed series is $1 + 1 + 1 + \cdots$, which is exactly the harmonic grouping argument again. And this gives a whole family of comparison targets for the Comparison Test ([Cauchy Sequences §3.2](CauchySequences.md)) in one go.
+
+### 2.1 Squeezing in between $p = 1$ and $p > 1$
+
+The $p$-series table has a gap: $\sum \frac1n$ diverges, but $\sum \frac{1}{n^{1+\varepsilon}}$ converges for **every** $\varepsilon > 0$, however tiny. Is there anything in between? Condensation is the perfect tool to find out, because it turns $n$ into $2^k$, and so it turns $\ln n$ into $\ln 2^k = k \ln 2$. Each time I condense, one logarithm gets "peeled off".
+
+**Example: $\sum \frac{1}{n \ln n}$ diverges.** The term isn't defined at $n = 1$ (since $\ln 1 = 0$), so set $b_1 = b_2$ and $b_n = \frac{1}{n \ln n}$ for $n \ge 2$. Changing one term only shifts every partial sum by a constant, so it doesn't affect convergence. For $n \ge 2$, both $n$ and $\ln n$ are positive and increasing, so $n \ln n$ is increasing and $(b_n)$ is decreasing and positive. The condensed terms are
+$$2^k b_{2^k} = 2^k \cdot \frac{1}{2^k \cdot k \ln 2} = \frac{1}{\ln 2} \cdot \frac1k \qquad (k \ge 1),$$
+so the condensed series is $b_1 + \frac{1}{\ln 2}\left(1 + \frac12 + \frac13 + \cdots\right)$. Its partial sums are $\frac{1}{\ln 2}$ times the harmonic partial sums (plus $b_1$), which are unbounded. So it diverges, and by condensation so does $\sum \frac{1}{n \ln n}$. $\blacksquare$
+
+**Example: $\sum \frac{1}{n (\ln n)^2}$ converges.** Same set-up ($b_1 = b_2$, decreasing for the same reason), and now
+$$2^k b_{2^k} = 2^k \cdot \frac{1}{2^k \cdot k^2 (\ln 2)^2} = \frac{1}{(\ln 2)^2} \cdot \frac{1}{k^2},$$
+which is a constant times the convergent $p$-series with $p = 2$. So the condensed series converges, and hence so does the original. $\blacksquare$
+
+| Series                              | Condensed series (up to a constant) | Verdict   |
+| ----------------------------------- | ----------------------------------- | --------- |
+| $\sum \frac1n$                      | $\sum 1$                            | diverges  |
+| $\sum \frac{1}{n \ln n}$            | $\sum \frac1k$                      | diverges  |
+| $\sum \frac{1}{n (\ln n)^2}$        | $\sum \frac{1}{k^2}$                | converges |
+| $\sum \frac{1}{n^{2}}$              | $\sum \left(\frac12\right)^k$       | converges |
+
+The fun part: $\frac{1}{n(\ln n)^2}$ is eventually **bigger** than $\frac{1}{n^{1+\varepsilon}}$ for every fixed $\varepsilon > 0$, because $(\ln n)^2$ grows slower than any power $n^{\varepsilon}$. So the Comparison Test against $p$-series could never have proved this one converges, but condensation does it in one line. It also means there's no clean dividing line between "convergent" and "divergent" decay rates: there's no smallest exponent that works, and I can always slip another logarithm into the gap.
