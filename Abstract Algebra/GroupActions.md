@@ -69,3 +69,31 @@ Let $C_4 = \{1, \rho, \rho^2, \rho^3\}$ act on three different sets attached to 
 | centre $c$ | $\{c\}$ | all of $C_4$ |
 
 For the diagonals: $\rho$ turns $d_{13}$ into $d_{24}$, while $\rho^2$ swaps corners $1 \leftrightarrow 3$, so it flips $d_{13}$ end to end but leaves it as the same line. The more a point gets moved around, the fewer elements fix it. And look at the sizes: $4 \cdot 1 = 2 \cdot 2 = 1 \cdot 4 = 4 = \lvert C_4 \rvert$ every time. That's not a coincidence either, it's the next section.
+
+## 3. The Orbit–Stabilizer Theorem
+
+**Theorem (Orbit–Stabilizer).** Let $G$ act on $S$ and let $s \in S$. Then
+$$gG_s \longmapsto g * s$$
+is a well-defined bijection from the left cosets of $G_s$ to the orbit $O_s$. So $\lvert O_s \rvert = [G : G_s]$, and if $G$ is finite,
+$$\boxed{\,\lvert G \rvert = \lvert O_s \rvert \cdot \lvert G_s \rvert\,}$$
+
+_Proof._ For $g, g' \in G$,
+$$g * s = g' * s \iff (g^{-1}g') * s = s \iff g^{-1}g' \in G_s \iff gG_s = g'G_s.$$
+(For the first step apply $g^{-1}$ to both sides, or $g$ to go back; the last step is the coset rule from [Homomorphisms §5.4](Homomorphisms.md).) Read right to left, this says the map is **well-defined**; read left to right, it's **injective**. It's **surjective** because every point of $O_s$ is $g * s$ for some $g$. Finally $\lvert G \rvert = [G : G_s]\,\lvert G_s \rvert$ is [Lagrange](Lagrange.md). $\blacksquare$
+
+Same double-duty trick as in the [First Isomorphism Theorem](QuotientGroups.md)! The idea: the elements sending $s$ to a given spot $t$ form exactly one coset of $G_s$, so $G$ splits into $\lvert O_s \rvert$ blocks, each of size $\lvert G_s \rvert$. In particular, **the size of every orbit divides $\lvert G \rvert$**.
+
+### 3.1 Example: how many rotations does a cube have?
+
+Let $G$ be the group of rotations of a cube. Listing them all is annoying, but counting them is easy. Let $G$ act on the $6$ faces. Any face can be rotated to any other, so the orbit of the top face is all $6$ faces. A rotation that keeps the top face on top has to spin about the vertical axis, by $0°$, $90°$, $180°$ or $270°$, so the stabilizer has $4$ elements. So
+$$\lvert G \rvert = 6 \cdot 4 = 24.$$
+
+The fun part is that you get the same answer whatever you let $G$ act on:
+
+| Action on | Orbit size | Stabilizer of one of them | Product |
+| --------- | ---------- | ------------------------- | ------- |
+| faces | $6$ | spins about the axis through the face: $4$ | $24$ |
+| corners | $8$ | spins about the long diagonal through the corner, by $0°, 120°, 240°$: $3$ | $24$ |
+| edges | $12$ | identity and the $180°$ flip about the axis through the edge's midpoint: $2$ | $24$ |
+
+Three completely different counts, one group, always $24$. ✓
