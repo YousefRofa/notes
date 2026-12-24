@@ -132,6 +132,23 @@ So there's exactly one group of each prime order: $C_2, C_3, C_5, C_7, \dots$ Th
 
 **Corollary 4 (Fermat's little theorem).** If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$. Apply Corollary 2 to the group $(\mathbb{Z}/p\mathbb{Z})^\times$ of nonzero residues mod $p$ under multiplication, which has order $p - 1$.
 
+**Example: $p = 7$.** Here $(\mathbb{Z}/7\mathbb{Z})^\times = \{1, 2, 3, 4, 5, 6\}$ has order $6$, so Lagrange predicts every element has order $1$, $2$, $3$ or $6$. Let's just check by listing powers until we hit $1$:
+
+| $a$ | $a, a^2, a^3, \dots \pmod 7$ | order of $a$ |
+| --- | ---------------------------- | ------------ |
+| $1$ | $1$ | $1$ |
+| $2$ | $2, 4, 1$ | $3$ |
+| $3$ | $3, 2, 6, 4, 5, 1$ | $6$ |
+| $4$ | $4, 2, 1$ | $3$ |
+| $5$ | $5, 4, 6, 2, 3, 1$ | $6$ |
+| $6$ | $6, 1$ | $2$ |
+
+Every order divides $6$ ✓, so $a^6 \equiv 1$ for all six, exactly as Fermat says. (Bonus: $3$ has order $6$, so this group is cyclic, $\cong C_6$.)
+
+This is how you actually use Fermat: to find $3^{100} \bmod 7$, write $100 = 6 \cdot 16 + 4$, so
+$$3^{100} = (3^6)^{16} \cdot 3^4 \equiv 1^{16} \cdot 3^4 \equiv 4 \pmod 7,$$
+reading $3^4 \equiv 4$ off the table. No need to ever compute a 48-digit number!
+
 **Corollary 5. Groups of order 4 have elements of order 1, 2 or 4 only.** This is what we used to classify them ([Cyclic Groups §4.3](CyclicGroups.md)).
 
 ## Summary
