@@ -16,7 +16,7 @@
 
 - Isomorphisms preserve orders, so the Klein group and $C_4$ are NOT isomorphic, since one has an element of order 4 and the other has none. Same with $\mathbb{R}^{\times}$ and $(\mathbb{R}, +)$: $-1$ in the first has order 2, but in the second every element has infinite order except $0$, which has order 1. → [Isomorphisms §5](Isomorphisms.md)
 
-- How about $(\mathbb{Z}, +)$ and $(\mathbb{Q}, +)$, are they isomorphic? Also no, since an isomorphism would carry the generator of one to a generator of the other! $\mathbb{Z}$ is cyclic with generator $1$, while $\mathbb{Q}$ is not cyclic.
+- How about $(\mathbb{Z}, +)$ and $(\mathbb{Q}, +)$, are they isomorphic? Also no, since an isomorphism would carry the generator of one to a generator of the other! $\mathbb{Z}$ is cyclic with generator $1$, while $\mathbb{Q}$ is not cyclic. → [Isomorphisms §5](Isomorphisms.md)
 
 - Only one piece of the coset partition of a group contains the identity, and hence it is the only one that is a subgroup rather than just a subset. Remember please that not all pieces of a partition need to be groups! → [Lagrange §2.1](Lagrange.md)
 
