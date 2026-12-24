@@ -294,7 +294,7 @@ They agree, so $yx = x^2y$. ✓
 **The other product.**
 $$xy:\quad 1 \xrightarrow{y} 2 \xrightarrow{x} 3, \qquad 2 \xrightarrow{y} 1 \xrightarrow{x} 2, \qquad 3 \xrightarrow{y} 3 \xrightarrow{x} 1 \qquad\Longrightarrow\qquad xy = (1\,3).$$
 
-Since $xy = (1\,3) \neq (2\,3) = yx$, **$S_3$ is not abelian.** It is the smallest non-abelian group: every group of order $\le 5$ is abelian.
+Since $xy = (1\,3) \neq (2\,3) = yx$, **$S_3$ is not abelian.** It is the smallest non-abelian group: every group of order $\le 5$ is abelian ([Cyclic Groups §4.5](CyclicGroups.md)).
 
 ### 8.3 Every element in terms of $x$ and $y$
 

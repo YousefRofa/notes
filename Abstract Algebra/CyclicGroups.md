@@ -175,6 +175,31 @@ Another copy of $V_4$ is $\{e, (1\,2), (3\,4), (1\,2)(3\,4)\}$: "swap the first 
 
 For the rectangle: the three non-identity symmetries are the horizontal reflection, the vertical reflection, and the $180°$ rotation. Doing both reflections gives the rotation. There's no $90°$ rotation because the rectangle isn't a square, and that is exactly the missing element of order 4.
 
+### 4.5 Every group of order at most 5 is abelian
+
+In [Groups §8.2](Groups.md) I claimed that $S_3$ is the smallest non-abelian group. With the classification above (and Lagrange) we can finally prove it.
+
+**Lemma.** If $g^2 = 1$ for every $g \in G$, then $G$ is abelian.
+
+_Proof._ Every element is its own inverse, so for any $a, b \in G$,
+$$ab = (ab)^{-1} = b^{-1}a^{-1} = ba. \qquad \blacksquare$$
+
+The socks-and-shoes rule ([Groups §3](Groups.md)) normally reverses the order, but when everything is its own inverse, reversing changes nothing. That's a second proof that $V_4$ is abelian, without even looking at its table.
+
+**Proposition.** Every group of order $1, 2, 3, 4$ or $5$ is abelian.
+
+_Proof._ Go through the orders one at a time:
+
+| $\lvert G \rvert$ | Why $G$ is abelian |
+| ----------------- | ------------------ |
+| $1$ | only the identity, nothing to commute |
+| $2, 3, 5$ | prime order, so cyclic ([Lagrange §4](Lagrange.md), Corollary 3), and cyclic groups are abelian (§1) |
+| $4$ | either $G \cong C_4$ is cyclic, or every non-identity element has order $2$ (§4.3) and the lemma applies |
+
+$\blacksquare$
+
+So order $6$ is the first place where non-commutativity can happen, and $S_3$ grabs it: $xy = (1\,3) \neq (2\,3) = yx$.
+
 ## 5. Is every subgroup of $S_3$ cyclic?
 
 Think...
@@ -200,3 +225,4 @@ So $S_3$ has 5 cyclic subgroups and 6 subgroups in total. Note that $x$ and $x^2
 - $|x^k| = n / \gcd(n,k)$, and $x^k$ generates $C_n$ iff $\gcd(n,k) = 1$.
 - Subgroups of $\mathbb{Z}$ are $\mathbb{Z}n$, and $\mathbb{Z}a + \mathbb{Z}b = \mathbb{Z}\gcd(a,b)$.
 - Up to isomorphism: one group of order 2, one of order 3, two of order 4 ($C_4$ and $V_4$).
+- Every group of order $\le 5$ is abelian, so $S_3$ (order 6) is the smallest non-abelian group.
