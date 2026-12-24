@@ -66,3 +66,39 @@ Finally, a cyclic group of order $mn$ is $\cong C_{mn}$ ([Quotient Groups §3.1]
 All six elements show up before we return to $(0, 0)$, so $(1, 1)$ has order $6$. The isomorphism is $k \mapsto (k \bmod 2,\ k \bmod 3)$: knowing $k$ mod $6$ is the same as knowing it mod $2$ and mod $3$. That's the Chinese Remainder Theorem in disguise!
 
 > Non-examples: $C_2 \times C_2 \not\cong C_4$ (§1.1), and $C_2 \times C_4 \not\cong C_8$, since every element has order dividing $\operatorname{lcm}(2, 4) = 4$.
+
+## 3. Spotting a product from the inside
+
+So far I built $G \times G'$ from the outside. But often a group is _already_ a product in disguise, and we want to catch it in the act. §2 says $C_6 \cong C_2 \times C_3$, so where are the $C_2$ and the $C_3$ hiding inside $C_6$?
+
+**Proposition.** Let $H$ and $K$ be **normal** subgroups of $G$ with $H \cap K = \{1\}$ and $HK = G$, where $HK = \{hk : h \in H,\ k \in K\}$. Then
+$$f : H \times K \to G, \qquad (h, k) \mapsto hk$$
+is an isomorphism.
+
+_Proof._ **Step 1: $H$ and $K$ commute with each other.** Take $h \in H$, $k \in K$ and look at $c = hkh^{-1}k^{-1}$. Group it two ways:
+
+- $c = (hkh^{-1})\,k^{-1}$, and $hkh^{-1} \in K$ because $K$ is normal, so $c \in K$;
+- $c = h\,(kh^{-1}k^{-1})$, and $kh^{-1}k^{-1} \in H$ because $H$ is normal, so $c \in H$.
+
+So $c \in H \cap K = \{1\}$, which says $hk = kh$.
+
+**Step 2: homomorphism.** Using Step 1 to swap $h'$ past $k$:
+$$f(h, k)\, f(h', k') = h\,k\,h'\,k' = h\,h'\,k\,k' = f(hh', kk') = f\big((h, k)(h', k')\big).$$
+
+**Step 3: injective.** If $f(h, k) = hk = 1$, then $h = k^{-1}$ lies in both $H$ and $K$, so $h = k = 1$. The kernel is trivial ([Homomorphisms §4.1](Homomorphisms.md)).
+
+**Step 4: surjective.** That's exactly the hypothesis $HK = G$. $\blacksquare$
+
+The intuition: two normal subgroups that only overlap in $1$ are _forced_ to commute, so they really do run "side by side" like the two coordinates in §1.
+
+**Example: $C_6 = \langle x \rangle$.** Take $H = \langle x^3 \rangle = \{1, x^3\}$ and $K = \langle x^2 \rangle = \{1, x^2, x^4\}$. Both are normal since $C_6$ is abelian, and $H \cap K$ is a subgroup of both, so its order divides $\gcd(2, 3) = 1$ ([Lagrange](Lagrange.md)). Now just multiply out every pair:
+
+| $(h, k)$ | $hk$ | $(h, k)$ | $hk$ |
+| -------- | ---- | -------- | ---- |
+| $(1, 1)$ | $1$ | $(x^3, 1)$ | $x^3$ |
+| $(1, x^2)$ | $x^2$ | $(x^3, x^2)$ | $x^5$ |
+| $(1, x^4)$ | $x^4$ | $(x^3, x^4)$ | $x^7 = x$ |
+
+All six elements appear, so $HK = C_6$ and $C_6 \cong C_2 \times C_3$, found from the inside. (In general Step 3 shows $\lvert HK \rvert = \lvert H \rvert\,\lvert K \rvert$ for finite groups, so you can check $\lvert H \rvert\,\lvert K \rvert = \lvert G \rvert$ instead of writing a table.)
+
+> **Normality really matters.** In $S_3$, $A_3 = \{1, x, x^2\}$ and $\{1, y\}$ meet only in $1$ and $A_3\{1, y\} = S_3$. But $\{1, y\}$ isn't normal, and indeed $S_3 \not\cong C_3 \times C_2$: the product is abelian, $S_3$ isn't.
