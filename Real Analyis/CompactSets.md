@@ -44,6 +44,22 @@ _Closed:_ let $(x_n)$ be a sequence in $K$ converging to some $x$; I need $x \in
 
 **Example: the Cantor set is compact.** It's closed (an intersection of closed sets, [Countability §4](Countability.md)) and bounded (it sits inside $[0, 1]$). So any sequence of points of $C$, however wildly it jumps between the gaps, has a subsequence converging to a point that is still in $C$. Not bad for a set of length zero that contains no interval at all!
 
+**Example: $K = \{1, \frac12, \frac13, \frac14, \dots\} \cup \{0\}$ is compact.** This one is a nice test case because it's the set from the "escape through the edge" bullet in §1, with the hole plugged.
+
+_Proof._ $K \subseteq [0, 1]$, so it's bounded. For closed, I'll show the complement is open and use [Topology and Continuity §3.2](TopologyAndContinuity.md). The gaps between consecutive points of $K$ are open intervals, and
+$$K^c = (-\infty, 0) \cup (1, \infty) \cup \bigcup_{n=1}^\infty \left(\tfrac{1}{n+1}, \tfrac1n\right).$$
+To check this, take $x \in (0, 1)$ with $x \notin K$. By the Archimedean property ([The Real Numbers §4.2](TheRealNumbers.md)) there's a smallest $n$ with $\frac{1}{n+1} < x$, and then $x \le \frac1n$ (by minimality if $n \ge 2$, and because $x < 1$ if $n = 1$); since $x \ne \frac1n$, in fact $x \in \left(\frac{1}{n+1}, \frac1n\right)$. Conversely none of these intervals contains a point of $K$. So $K^c$ is a union of open intervals, hence open, so $K$ is closed. Closed and bounded, so compact. $\blacksquare$
+
+It's fun to also see the sequence definition directly. Take any sequence $(x_n)$ in $K$. Either some value of $K$ is hit infinitely often (then that's a constant subsequence), or the sequence visits infinitely many different points $\frac1m$. In the second case I can pick a subsequence $\frac{1}{m_1}, \frac{1}{m_2}, \dots$ with $m_1 < m_2 < \cdots$, so $\frac{1}{m_k} \le \frac1k \to 0$, and $0 \in K$. Every sequence ends up either parked at a point or sliding down to $0$, and both are caught.
+
+| Set                                      | Closed? | Bounded? | Compact? |
+| ---------------------------------------- | ------- | -------- | -------- |
+| $\{\frac1n : n \in \mathbb{N}\}$         | no      | yes      | no       |
+| $\{\frac1n : n \in \mathbb{N}\} \cup \{0\}$ | yes  | yes      | yes      |
+| $\{n : n \in \mathbb{N}\} \cup \{0\}$    | yes     | no       | no       |
+
+One extra point is the whole difference between the first two rows: $0$ is the only limit point of $\{\frac1n\}$, and compactness just asks for it to be included.
+
 Closed-and-bounded is the test I'll actually use, but the sequence definition is the one that carries over to fancier spaces, where "closed and bounded" is no longer enough. Abbott also gives a third equivalent version in terms of open covers (the Heine–Borel Theorem), which I'll come back to.
 
 ## Summary
