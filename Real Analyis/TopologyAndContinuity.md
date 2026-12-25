@@ -100,6 +100,18 @@ Two things to notice:
 
 **Example.** $f(x) = \frac{\sin x}{x}$ on $A = \mathbb{R}\setminus\{0\}$. $0 \notin A$, but $0$ is a limit point of $A$, and $\lim_{x\to0} \frac{\sin x}{x} = 1$.
 
+**Worked example: $\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$.** The $\sin$ example needs geometry to prove, so here's one where I can play the full $\varepsilon$–$\delta$ game. The function $f(x) = \frac{x^2 - 4}{x - 2}$ lives on $A = \mathbb{R} \setminus \{2\}$: plugging in $x = 2$ gives $\frac00$. But $2$ is a limit point of $A$, so asking for the limit is legal.
+
+_Proof._ For $x \in A$, $x \neq 2$, so I'm allowed to cancel: $f(x) = \frac{(x - 2)(x + 2)}{x - 2} = x + 2$. Hence
+$$|f(x) - 4| = |x + 2 - 4| = |x - 2|.$$
+Given $\varepsilon > 0$, take $\delta = \varepsilon$. If $x \in A$ and $0 < |x - 2| < \delta$, then $|f(x) - 4| = |x - 2| < \varepsilon$. $\blacksquare$
+
+Notice the cancellation is only valid **because** the definition never looks at $x = 2$. The graph of $f$ is the line $y = x + 2$ with a single point punched out at $(2, 4)$, and the limit just reads off where the hole is.
+
+To see that $f(c)$ really is ignored, plug the hole with the "wrong" value:
+$$g(x) = \begin{cases} x + 2 & x \neq 2, \\ 100 & x = 2. \end{cases}$$
+The proof above never used the value at $2$, so word for word it still gives $\lim_{x \to 2} g(x) = 4$, even though $g(2) = 100$. (And $g$ is **not** continuous at $2$, since the limit and the value disagree; more on that in §5.1.)
+
 ## 5. Continuity
 
 **Definition 4.3.1.** A function $f : A \to \mathbb{R}$ is **continuous at $c \in A$** if
