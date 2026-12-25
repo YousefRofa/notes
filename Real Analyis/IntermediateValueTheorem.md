@@ -30,3 +30,31 @@ Completeness is doing real work here. Over $\mathbb{Q}$, $f(x) = x^2 - 2$ on $[0
 | $[0.625, 0.75]$   | $0.6875$     | $0.012$   | $[0.625, 0.6875]$ |
 
 Each kept interval still has a sign change, so the IVT puts a root inside it. These nested intervals close in on the root $c \approx 0.6823$, and it's the only one, since $x^3 + x$ is strictly increasing. It's the same bisection idea as the proof of Bolzano–Weierstrass ([Monotone Sequences and Subsequences §2.2](MonotoneAndSubsequences.md)).
+
+## 2. Application: a fixed point theorem
+
+A **fixed point** of $f$ is a point $c$ with $f(c) = c$: the function leaves it where it is. The IVT says a fixed point is forced to exist in a very natural situation.
+
+**Theorem.** If $f : [0, 1] \to [0, 1]$ is continuous, then $f$ has a fixed point.
+
+The picture: draw the unit square and its diagonal $y = x$. The graph of $f$ starts somewhere on the left edge and ends somewhere on the right edge, never leaving the square. Without lifting my pen, I can't get from one side of the diagonal to the other without crossing it.
+
+_Proof._ Let $g(x) = f(x) - x$, which is continuous on $[0, 1]$. Because $f$ takes values in $[0, 1]$,
+$$g(0) = f(0) \ge 0 \qquad \text{and} \qquad g(1) = f(1) - 1 \le 0.$$
+If $g(0) = 0$ or $g(1) = 0$, then $0$ or $1$ is a fixed point. Otherwise $g(0) > 0 > g(1)$, and the IVT (§1) gives $c \in (0, 1)$ with $g(c) = 0$, i.e. $f(c) = c$. $\blacksquare$
+
+**Example: $\cos x = x$ has a solution in $[0, 1]$.** $\cos$ is continuous and decreasing on $[0, 1]$, so it maps $[0, 1]$ onto $[\cos 1, 1] \approx [0.540, 1]$, which sits inside $[0, 1]$. So the theorem applies, and there's a $c$ with $\cos c = c$. You can find it by mashing the $\cos$ button on a calculator, starting from $1$:
+
+| Presses   | 1        | 2        | 3        | 4        | 5        | 6        |
+| --------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| Display   | 0.5403   | 0.8576   | 0.6543   | 0.7935   | 0.7014   | 0.7640   |
+
+The values zig-zag in on $c \approx 0.7391$. (The theorem only promises that $c$ **exists**; why button-mashing actually converges to it is a different story.)
+
+Both hypotheses matter. On the open interval, $f(x) = \frac x2$ maps $(0, 1)$ into $(0, 1)$, but $\frac x2 = x$ only at $x = 0$, which isn't there: the fixed point leaked out through the missing endpoint. And a discontinuous $f$ on $[0, 1]$, like $f(x) = 1$ for $x < \frac12$ and $f(x) = 0$ for $x \ge \frac12$, jumps straight over the diagonal.
+
+## Summary
+
+- **IVT:** a continuous $f$ on $[a, b]$ takes every value strictly between $f(a)$ and $f(b)$. The proof takes $c = \sup\{x : f(x) \le L\}$, so it relies on completeness and fails over $\mathbb{Q}$.
+- Sign changes trap roots, and bisection hunts them down.
+- **Fixed points:** every continuous $f : [0, 1] \to [0, 1]$ has one (apply the IVT to $f(x) - x$). Closed endpoints and continuity are both needed.
