@@ -108,6 +108,27 @@ So a series is secretly a sequence too, the sequence of partial sums. "Adding in
 - Harmonic series: $\sum \frac1k$ **diverges**, even though $\frac1k \to 0$. Group the terms: $1 + \frac12 + (\frac13 + \frac14) + (\frac15 + \cdots + \frac18) + \cdots \ge 1 + \frac12 + \frac12 + \frac12 + \cdots$.
 - $\sum \frac{1}{k^2}$ converges (to $\frac{\pi^2}{6}$, but just showing convergence is much easier).
 
+**Proving the geometric series formula.** I keep using $\sum r^k = \frac{1}{1-r}$ as a comparison target, so it deserves a real proof. The trick is that geometric partial sums have a closed form. For $r \neq 1$, write $s_n = 1 + r + \cdots + r^n$. Then $r s_n = r + r^2 + \cdots + r^{n+1}$, and subtracting, almost everything cancels:
+$$s_n - r s_n = 1 - r^{n+1} \implies s_n = \frac{1 - r^{n+1}}{1 - r}.$$
+So the whole question is what $r^{n+1}$ does.
+
+**Claim.** If $|r| < 1$, then $r^n \to 0$.
+
+_Proof._ If $r = 0$ there's nothing to do, so let $0 < |r| < 1$ and $b_n = |r|^n$. Then $b_n > 0$ and $b_{n+1} = |r|\,b_n \le b_n$, so $(b_n)$ is decreasing and bounded below by $0$. By the Monotone Convergence Theorem ([Monotone Sequences and Subsequences §1](MonotoneAndSubsequences.md)) it converges, say $b_n \to L$. The shifted sequence $(b_{n+1})$ also converges to $L$, so taking limits in $b_{n+1} = |r|\,b_n$ with the ALT gives $L = |r|\,L$, i.e. $(1 - |r|)L = 0$, so $L = 0$. Finally $|r^n - 0| = b_n$, so $r^n \to 0$ too. $\blacksquare$
+
+(This is the "take limits on both sides" trick done legally: I knew the limit existed **before** using it.)
+
+Now the ALT finishes the job: for $|r| < 1$, $s_n = \frac{1 - r^{n+1}}{1 - r} \to \frac{1 - 0}{1 - r} = \frac{1}{1 - r}$. And for $|r| \ge 1$, the terms satisfy $|r^k| = |r|^k \ge 1$, so they don't tend to $0$ and the divergence test (§5) kills the series.
+
+**Example: $r = \frac12$.** Here $s_n = \frac{1 - (1/2)^{n+1}}{1/2} = 2 - \frac{1}{2^n}$, so I can watch the gap to $2$ halve at every step:
+
+| $n$             | 0   | 1             | 2             | 3             | 4              |
+| --------------- | --- | ------------- | ------------- | ------------- | -------------- |
+| $s_n$           | 1   | 1.5           | 1.75          | 1.875         | 1.9375         |
+| $2 - s_n$       | 1   | $\frac12$     | $\frac14$     | $\frac18$     | $\frac1{16}$   |
+
+Each step walks half of the remaining distance to $2$, which is Zeno's paradox resolved by a limit.
+
 ### 4.1 Sequences vs series: where the weirdness lives
 
 Adding two **sequences** is done index by index: $(a_n) + (b_n) = (a_n + b_n)$. Each term of one is paired with its corresponding term of the other, so nothing can go wrong. That's why $(n) + (-n) = (0)$ converges even though both pieces diverge, and nobody is surprised.
