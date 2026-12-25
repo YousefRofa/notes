@@ -85,3 +85,30 @@ which is a constant times the convergent $p$-series with $p = 2$. So the condens
 | $\sum \frac{1}{n^{2}}$              | $\sum \left(\frac12\right)^k$       | converges |
 
 The fun part: $\frac{1}{n(\ln n)^2}$ is eventually **bigger** than $\frac{1}{n^{1+\varepsilon}}$ for every fixed $\varepsilon > 0$, because $(\ln n)^2$ grows slower than any power $n^{\varepsilon}$. So the Comparison Test against $p$-series could never have proved this one converges, but condensation does it in one line. It also means there's no clean dividing line between "convergent" and "divergent" decay rates: there's no smallest exponent that works, and I can always slip another logarithm into the gap.
+
+## 3. The Ratio Test
+
+Condensation is great for terms like $\frac{1}{n^p}$, but useless for terms built out of powers and factorials, like $\frac{n}{2^n}$. For those, the natural move is to compare each term with the **previous** one. If every term is eventually less than a fixed fraction of the one before, the series is basically geometric, and geometric series converge ([Sequences and Series §4](SequencesAndSeries.md)).
+
+**Ratio Test.** Let $a_n \neq 0$ for all $n$, and suppose $\left|\frac{a_{n+1}}{a_n}\right| \to r$.
+
+1. If $r < 1$, then $\sum a_n$ converges absolutely.
+2. If $r > 1$, then $\sum a_n$ diverges.
+
+_Proof._ (1) The ratios approach $r$, but they don't have to be below $r$, so I leave myself some room: pick $r'$ with $r < r' < 1$ (say $r' = \frac{1 + r}{2}$). Using $\varepsilon = r' - r > 0$, there's $N$ with $\left|\frac{a_{n+1}}{a_n}\right| < r'$, i.e. $|a_{n+1}| < r' |a_n|$, for all $n \ge N$. Chaining these together, by induction
+$$|a_{N+j}| \le r'^{\,j}\, |a_N| \qquad \text{for all } j \ge 0.$$
+The right side is $|a_N|$ times a geometric series with ratio $r' < 1$, which converges. So by the Comparison Test ([Cauchy Sequences §3.2](CauchySequences.md)), $\sum_{j \ge 0} |a_{N+j}|$ converges. Putting back the finitely many terms $|a_1|, \dots, |a_{N-1}|$ only shifts every partial sum by a constant, so $\sum |a_n|$ converges, and hence $\sum a_n$ converges by the Absolute Convergence Test ([Cauchy Sequences §3.3](CauchySequences.md)).
+
+(2) Now take $\varepsilon = r - 1 > 0$: there's $N$ with $\left|\frac{a_{n+1}}{a_n}\right| > 1$ for $n \ge N$. So $|a_N| < |a_{N+1}| < |a_{N+2}| < \cdots$, and the terms can never get below $|a_N| > 0$. They don't tend to $0$, so the divergence test ([Sequences and Series §5](SequencesAndSeries.md)) says the series diverges. $\blacksquare$
+
+**Example: $\sum \frac{n}{2^n}$ converges.** The ratio is
+$$\frac{a_{n+1}}{a_n} = \frac{n+1}{2^{n+1}} \cdot \frac{2^n}{n} = \frac{n+1}{2n} \to \frac12 < 1.$$
+
+| $n$                          | 1     | 2      | 3      | 4      | 10        |
+| ---------------------------- | ----- | ------ | ------ | ------ | --------- |
+| $a_n = \frac{n}{2^n}$        | 0.5   | 0.5    | 0.375  | 0.25   | 0.0098    |
+| $\frac{a_{n+1}}{a_n}$        | 1     | 0.75   | 0.667  | 0.625  | 0.55      |
+
+This is exactly why the proof needs the slack $r'$: the ratios are all **above** $\frac12$, and the very first one is $1$. But from $n = 2$ on they're all $\le 0.75$, so (taking $r' = 0.75$) the tail is beaten by a geometric series with ratio $0.75$, and the first few terms don't matter.
+
+**When $r = 1$, the test says nothing.** For $\sum \frac1n$ the ratio is $\frac{n}{n+1} \to 1$, and for $\sum \frac{1}{n^2}$ it's $\frac{n^2}{(n+1)^2} \to 1$. Same $r$, but the first diverges and the second converges. Every $p$-series lands on $r = 1$, so for those I still need condensation (§2).
