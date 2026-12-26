@@ -226,6 +226,27 @@ Rotate, reflect, rotate back = a reflection, but in a **different axis**. (Makes
 - Conjugates have the same order: $(gxg^{-1})^n = gx^ng^{-1}$, which is $1$ iff $x^n = 1$.
 - If $G$ is abelian, conjugation does nothing: $gxg^{-1} = gg^{-1}x = x$. So conjugation measures how non-commutative things are. In fact $gxg^{-1} = x \iff gx = xg$.
 
+### 6.1 Conjugating a permutation just relabels it
+
+In $S_n$ there's a shortcut that makes conjugation almost free. "Change of perspective" turns out to mean literally **rename the numbers**.
+
+**Proposition.** Let $\sigma, g \in S_n$. If $\sigma$ sends $i \mapsto j$, then $g\sigma g^{-1}$ sends $g(i) \mapsto g(j)$. So to get $g\sigma g^{-1}$, write $\sigma$ in cycle notation and apply $g$ to every entry:
+$$g\,(a_1\,a_2\,\dots\,a_k)\,g^{-1} = \big(g(a_1)\ g(a_2)\ \dots\ g(a_k)\big).$$
+
+_Proof._ Apply $g\sigma g^{-1}$ to $g(i)$, right to left: $g^{-1}$ takes $g(i)$ back to $i$, then $\sigma$ sends $i$ to $j$, then $g$ sends $j$ to $g(j)$. Since $g$ is a bijection, every number is $g(i)$ for exactly one $i$, so this describes $g\sigma g^{-1}$ completely: every arrow $i \to j$ of $\sigma$ becomes the arrow $g(i) \to g(j)$. $\blacksquare$
+
+**Check against $S_3$.** With $x = (1\,2\,3)$ and $y = (1\,2)$:
+
+| Conjugate | Relabel the cycle | Answer from the rules above |
+| --------- | ----------------- | --------------------------- |
+| $yxy^{-1}$ | $(y(1)\ y(2)\ y(3)) = (2\,1\,3) = (1\,3\,2)$ | $x^2$ ✓ |
+| $xyx^{-1}$ | $(x(1)\ x(2)) = (2\,3)$ | $x^2y = (2\,3)$ ✓ |
+
+No multiplication table needed. And in $S_4$, conjugating $(1\,2)(3\,4)$ by $g = (2\,3)$ just swaps the labels $2$ and $3$:
+$$(2\,3)\,\big[(1\,2)(3\,4)\big]\,(2\,3)^{-1} = (1\,3)(2\,4).$$
+
+> So **conjugate permutations have the same cycle shape**: a 3-cycle stays a 3-cycle, a pair of swaps stays a pair of swaps. Only the names change. Conversely, any two permutations of the same shape are conjugate: line their cycles up and let $g$ be the renaming. That's why the rotations of the triangle get conjugated to rotations and the reflections to reflections.
+
 ---
 
 ## 7. Normal subgroups
