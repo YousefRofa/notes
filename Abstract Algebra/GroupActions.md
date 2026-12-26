@@ -97,3 +97,34 @@ The fun part is that you get the same answer whatever you let $G$ act on:
 | edges | $12$ | identity and the $180°$ flip about the axis through the edge's midpoint: $2$ | $24$ |
 
 Three completely different counts, one group, always $24$. ✓
+
+## 4. The class equation
+
+Now point the machinery at the most interesting set a group can act on: **itself, by conjugation**, $g * x = gxg^{-1}$. (It's an action: $1x1^{-1} = x$, and $(gh)x(gh)^{-1} = g(hxh^{-1})g^{-1}$.) The two pieces of §2 get new names:
+
+- the orbit of $x$ is its **conjugacy class** $C(x) = \{\, gxg^{-1} : g \in G \,\}$, all the ways $x$ looks from different points of view ([Homomorphisms §6](Homomorphisms.md));
+- the stabilizer of $x$ is its **centralizer** $Z(x) = \{\, g : gxg^{-1} = x \,\} = \{\, g : gx = xg \,\}$, everything that commutes with $x$.
+
+An element has a one-point class exactly when everything commutes with it. Those elements form the **centre** $Z = \{\, z : zg = gz \text{ for all } g \,\}$.
+
+**Theorem (Class equation).** If $G$ is finite and $C_1, \dots, C_k$ are its conjugacy classes, then
+$$\lvert G \rvert = \lvert C_1 \rvert + \lvert C_2 \rvert + \dots + \lvert C_k \rvert,$$
+and every $\lvert C_i \rvert$ divides $\lvert G \rvert$. Exactly $\lvert Z \rvert$ of the terms are equal to $1$.
+
+_Proof._ The classes are the orbits of an action, so they partition $G$ (§2), and adding up the sizes of the pieces gives $\lvert G \rvert$. By Orbit–Stabilizer (§3), $\lvert C(x) \rvert = [G : Z(x)]$, which divides $\lvert G \rvert$. Finally $\lvert C(x) \rvert = 1$ means $gxg^{-1} = x$ for all $g$, i.e. $x \in Z$, and each such $x$ is its own one-element class. $\blacksquare$
+
+### 4.1 Example: $S_3$
+
+By [Homomorphisms §6.1](Homomorphisms.md), conjugating just relabels a cycle, so the classes are the cycle shapes:
+
+| Class | Elements | Size | Centralizer of one of them |
+| ----- | -------- | ---- | -------------------------- |
+| identity | $1$ | $1$ | all of $S_3$, order $6$ |
+| rotations | $x, x^2$ | $2$ | $A_3 = \{1, x, x^2\}$, order $3$ |
+| reflections | $y, xy, x^2y$ | $3$ | $\{1, y\}$, order $2$ |
+
+So the class equation of $S_3$ is
+$$6 = 1 + 2 + 3.$$
+Every term divides $6$ ✓, each row has size $\times$ centralizer $= 6$ ✓, and only one term is $1$, so the centre of $S_3$ is just $\{1\}$: nothing except the identity commutes with everything. (Check the reflection row: $y$ commutes with $1$ and $y$, but $xy = (1\,3) \neq (2\,3) = yx$ from [Groups §8.2](Groups.md), and similarly for $x^2$, $xy$, $x^2y$.)
+
+> The class equation is a strong constraint. For a group of order $6$ the terms have to be divisors of $6$, there has to be a $1$ for the identity, and they have to add up to $6$. Next section: what this forces when $\lvert G \rvert$ is a prime power.
