@@ -128,3 +128,33 @@ $$6 = 1 + 2 + 3.$$
 Every term divides $6$ ✓, each row has size $\times$ centralizer $= 6$ ✓, and only one term is $1$, so the centre of $S_3$ is just $\{1\}$: nothing except the identity commutes with everything. (Check the reflection row: $y$ commutes with $1$ and $y$, but $xy = (1\,3) \neq (2\,3) = yx$ from [Groups §8.2](Groups.md), and similarly for $x^2$, $xy$, $x^2y$.)
 
 > The class equation is a strong constraint. For a group of order $6$ the terms have to be divisors of $6$, there has to be a $1$ for the identity, and they have to add up to $6$. Next section: what this forces when $\lvert G \rvert$ is a prime power.
+
+## 5. Groups of prime power order have a centre
+
+A **$p$-group** is a group of order $p^e$ with $p$ prime and $e \ge 1$. These turn out to be very far from $S_3$-style "nothing commutes":
+
+**Theorem.** If $\lvert G \rvert = p^e$ with $e \ge 1$, then $p$ divides $\lvert Z \rvert$. In particular the centre is not just $\{1\}$.
+
+_Proof._ Every term of the class equation divides $p^e$, so it is a power of $p$: either $1$, or a multiple of $p$. The terms equal to $1$ are exactly the elements of $Z$ (§4), so
+$$p^e = \lvert Z \rvert + (\text{a sum of multiples of } p).$$
+Then $\lvert Z \rvert = p^e - (\text{multiple of } p)$ is a multiple of $p$. Since $1 \in Z$, $\lvert Z \rvert \ge 1$, so in fact $\lvert Z \rvert \ge p$. $\blacksquare$
+
+The intuition: the big classes all come in chunks of $p$, so they can never add up to "everything except the identity". Something else must be left over as a class of size $1$.
+
+### 5.1 Example: the symmetries of a square
+
+Let $D_4$ be all $8$ symmetries of the square from §1.1: the four rotations $1, \rho, \rho^2, \rho^3$ plus four reflections. As permutations of the corners, the reflections are $(2\,4)$ and $(1\,3)$ (in the diagonals) and $(1\,2)(3\,4)$ and $(1\,4)(2\,3)$ (in the lines through midpoints of opposite edges). Here $\lvert D_4 \rvert = 8 = 2^3$, so the theorem promises a centre of order $2$, $4$ or $8$.
+
+Conjugate using the relabelling rule of [Homomorphisms §6.1](Homomorphisms.md), with $g$ ranging over $D_4$:
+
+| Class | Why | Size |
+| ----- | --- | ---- |
+| $\{1\}$ | identity | $1$ |
+| $\{\rho^2\}$ | $\rho^2 = (1\,3)(2\,4)$ swaps the ends of each diagonal, and every symmetry maps diagonals to diagonals | $1$ |
+| $\{\rho, \rho^3\}$ | $(2\,4)\,\rho\,(2\,4)^{-1} = (1\,4\,3\,2) = \rho^3$: a rotation seen in a mirror turns the other way | $2$ |
+| diagonal reflections | $\rho\,(2\,4)\,\rho^{-1} = (3\,1)$ | $2$ |
+| edge reflections | $\rho\,(1\,2)(3\,4)\,\rho^{-1} = (2\,3)(4\,1)$ | $2$ |
+
+(A diagonal reflection can't be conjugate to an edge reflection: one is a single swap, the other is two swaps.) So
+$$8 = 1 + 1 + 2 + 2 + 2,$$
+and the centre is $Z = \{1, \rho^2\}$, of order $2$ ✓. Geometrically: the half-turn is the one non-trivial symmetry that looks the same from every point of view. Compare $S_3$, where $6 = 1 + 2 + 3$ has a lone $1$. That's allowed there because $6$ isn't a prime power.
