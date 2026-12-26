@@ -283,6 +283,23 @@ Check with $S_3$:
 
 So for a normal subgroup, "shift on the left" and "shift on the right" give the same tiling of the group. That's what lets us turn the set of cosets itself into a group, the quotient group $G/N$ (see [Quotient Groups §2](QuotientGroups.md)).
 
+### 7.3 Half a group is always normal
+
+Notice that in the table the normal one, $A_3$, is exactly the subgroup with only two cosets. That's not luck.
+
+**Proposition.** If $H$ is a subgroup of $G$ with $[G : H] = 2$, then $H$ is normal.
+
+_Proof._ By §7.2 it's enough to show $gH = Hg$ for every $g \in G$.
+
+- If $g \in H$, then $gH = H = Hg$ (closure, plus the fact that $h \mapsto gh$ and $h \mapsto hg$ are bijections of $H$).
+- If $g \notin H$: there are only two left cosets, $H$ and $gH$, and they partition $G$, so $gH = G \setminus H$. Now take inverses of everything: $(aH)^{-1} = \{h^{-1}a^{-1}\} = Ha^{-1}$, and $x \mapsto x^{-1}$ is a bijection of $G$, so it turns the two left cosets into a partition of $G$ into two right cosets, $H^{-1} = H$ and the other one (and every right coset $Hb$ shows up, as $(b^{-1}H)^{-1}$). Since $Hg \neq H$ (because $g \notin H$), we get $Hg = G \setminus H$ too. So $gH = G \setminus H = Hg$. $\blacksquare$
+
+The idea: with only two pieces, "the piece that isn't $H$" is the same set no matter which side you shift from. There's simply no room for left and right to disagree.
+
+**Example: $A_n$ in $S_n$.** The even permutations are half of $S_n$, so $A_n$ is normal. We already knew that ($A_n = \ker \operatorname{sign}$, §8), but now it's free. In the $S_3$ table, $A_3$ has index $2$ (normal, as predicted), while $\{1, y\}$ has index $3$, so the proposition says nothing about it, and indeed it fails to be normal.
+
+> The converse is false: an index-3 subgroup can still be normal. In $C_6$ the subgroup $\{1, x^3\}$ has index $3$ and is normal, because $C_6$ is abelian.
+
 ---
 
 ## 8. The kernel is always normal
