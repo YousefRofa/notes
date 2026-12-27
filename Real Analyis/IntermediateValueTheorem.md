@@ -31,6 +31,28 @@ Completeness is doing real work here. Over $\mathbb{Q}$, $f(x) = x^2 - 2$ on $[0
 
 Each kept interval still has a sign change, so the IVT puts a root inside it. These nested intervals close in on the root $c \approx 0.6823$, and it's the only one, since $x^3 + x$ is strictly increasing. It's the same bisection idea as the proof of Bolzano–Weierstrass ([Monotone Sequences and Subsequences §2.2](MonotoneAndSubsequences.md)).
 
+### 1.1 The converse is false
+
+Say $f$ has the **intermediate value property** if whenever $x < y$ and $L$ is between $f(x)$ and $f(y)$, there's some $c \in [x, y]$ with $f(c) = L$. The IVT says continuous functions have it. It's tempting to think "never skips a value" is just another way of saying "continuous", but it isn't, and the counterexample is the wiggliest function I know:
+$$f(x) = \begin{cases} \sin(1/x) & x \neq 0, \\ 0 & x = 0. \end{cases}$$
+
+**Claim.** $f$ has the intermediate value property on $\mathbb{R}$, but it is not continuous at $0$.
+
+_Proof._ _Not continuous:_ let $x_n = \frac{1}{\pi/2 + 2\pi n}$. Then $x_n \to 0$, but $f(x_n) = \sin\left(\frac\pi2 + 2\pi n\right) = 1$ for every $n$, which doesn't tend to $f(0) = 0$. So the sequential criterion ([Topology and Continuity §5.2](TopologyAndContinuity.md)) fails at $0$.
+
+_Intermediate values:_ take $x < y$ and $L$ between $f(x)$ and $f(y)$. If $L$ equals $f(x)$ or $f(y)$, take $c$ to be that endpoint. Otherwise there are two cases.
+
+- If $0 \notin [x, y]$, then $f(t) = \sin(1/t)$ is continuous on $[x, y]$ (a composition of continuous functions), and the IVT (§1) gives $c$.
+- If $0 \in [x, y]$, then $y > 0$ or $x < 0$. Say $y > 0$. Pick $n \in \mathbb{N}$ with $2\pi n > \frac1y$. As $t$ runs over $[2\pi n, 2\pi n + 2\pi]$, $\sin t$ takes every value in $[-1, 1]$, and $\frac1t \in (0, y) \subseteq [x, y]$. Since $L$ sits between two values of $f$, $L \in [-1, 1]$, so $L = \sin t = f\left(\frac1t\right)$ for some such $t$. The case $x < 0$ is the same, because $f(-t) = -f(t)$. $\blacksquare$
+
+The picture: as $x \to 0^+$ the graph does full oscillations from $1$ down to $-1$ and back, squeezed into shorter and shorter intervals.
+
+| $x$         | $\frac2\pi \approx 0.637$ | $\frac1\pi \approx 0.318$ | $\frac{2}{3\pi} \approx 0.212$ | $\frac{1}{2\pi} \approx 0.159$ | $\frac{2}{5\pi} \approx 0.127$ |
+| ----------- | ------------------------- | ------------------------- | ------------------------------ | ------------------------------ | ------------------------------ |
+| $f(x)$      | $1$                       | $0$                       | $-1$                           | $0$                            | $1$                            |
+
+So any interval touching $0$, however tiny, already contains **every** value in $[-1, 1]$. That's why $f$ can't skip anything, and also why it can't settle down to $f(0)$, or to any other value. Continuity is strictly stronger than the intermediate value property.
+
 ## 2. Application: a fixed point theorem
 
 A **fixed point** of $f$ is a point $c$ with $f(c) = c$: the function leaves it where it is. The IVT says a fixed point is forced to exist in a very natural situation.
@@ -57,4 +79,5 @@ Both hypotheses matter. On the open interval, $f(x) = \frac x2$ maps $(0, 1)$ in
 
 - **IVT:** a continuous $f$ on $[a, b]$ takes every value strictly between $f(a)$ and $f(b)$. The proof takes $c = \sup\{x : f(x) \le L\}$, so it relies on completeness and fails over $\mathbb{Q}$.
 - Sign changes trap roots, and bisection hunts them down.
+- The converse fails: $\sin(1/x)$ (with $f(0) = 0$) never skips a value but isn't continuous at $0$.
 - **Fixed points:** every continuous $f : [0, 1] \to [0, 1]$ has one (apply the IVT to $f(x) - x$). Closed endpoints and continuity are both needed.
