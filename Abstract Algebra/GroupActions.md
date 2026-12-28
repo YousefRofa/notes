@@ -38,6 +38,25 @@ _Proof._ The associativity axiom says exactly $m_{gg'} = m_g \circ m_{g'}$, whic
 
 > So an action is really just a way of turning every group element into a shuffle of $S$, compatibly with multiplication. The table above is that homomorphism $C_4 \to S_4$ written out.
 
+### 1.2 When the action can't tell elements apart
+
+The homomorphism $g \mapsto m_g$ doesn't have to be injective. Its kernel is
+$$K = \{\, g \in G : g * s = s \text{ for every } s \in S \,\},$$
+the elements that do nothing at all to $S$. The action is called **faithful** when $K = \{1\}$, i.e. different group elements always shuffle $S$ differently. $K$ is a kernel, so it's a normal subgroup ([Homomorphisms §8](Homomorphisms.md)).
+
+**Example.** Let $C_4$ act on the two **diagonals** of the square, $d_{13}$ (joining corners $1, 3$) and $d_{24}$ (joining $2, 4$). Read off from the table in §1.1 where each rotation sends the corners:
+
+| $g$ | $g * d_{13}$ | $g * d_{24}$ | as a permutation of the diagonals |
+| --- | ------------ | ------------ | --------------------------------- |
+| $1$ | $d_{13}$ | $d_{24}$ | identity |
+| $\rho$ | $d_{24}$ | $d_{13}$ | swap |
+| $\rho^2$ | $d_{13}$ | $d_{24}$ | identity |
+| $\rho^3$ | $d_{24}$ | $d_{13}$ | swap |
+
+($\rho^2$ sends corner $1 \mapsto 3$ and $3 \mapsto 1$, so it turns $d_{13}$ end to end but it's still the same line.) So $K = \{1, \rho^2\}$ and this action is **not** faithful. By the [First Isomorphism Theorem](QuotientGroups.md), the image is $C_4/\{1, \rho^2\}$, a group of order $2$: the diagonals can only see whether you turned an odd or an even number of quarter turns.
+
+The action on the corners, by contrast, is faithful: only the identity row of the table in §1.1 fixes all four corners. So the same group can act faithfully on one set and blurrily on another.
+
 ## 2. Orbits and stabilizers
 
 Fix a point $s \in S$ and ask two questions: **where can $s$ go?** and **who leaves $s$ alone?**
