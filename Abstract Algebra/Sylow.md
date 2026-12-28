@@ -67,3 +67,31 @@ The idea: we can't build the subgroup directly, so we let $G$ shuffle all candid
 | $D_4$ | $8$ | $8$ | all of $D_4$ ([Group Actions §5.1](GroupActions.md)) |
 
 And the lemma checks out: $\binom{6}{2} = 15$ and $\binom{12}{4} = 495$ are odd, $\binom{6}{3} = 20$ and $\binom{12}{3} = 220$ aren't multiples of $3$. For $A_4$ this is a nice contrast with [Lagrange §3.2](Lagrange.md): no subgroup of order $6$, but subgroups of order $4$ and $3$ are guaranteed, because those are prime powers.
+
+## 3. All Sylow $p$-subgroups are conjugate
+
+First a lemma that packages the "count mod $p$" trick once and for all.
+
+**Lemma (fixed points).** Let $H$ be a $p$-group acting on a finite set $S$ with $p \nmid \lvert S \rvert$. Then some $s \in S$ is fixed by every element of $H$.
+
+_Proof._ Each orbit has size dividing $\lvert H \rvert$, a power of $p$ (Orbit–Stabilizer), so it's $1$ or a multiple of $p$. If no orbit had size $1$, then $\lvert S \rvert$ would be a sum of multiples of $p$. $\blacksquare$
+
+**Theorem (Second Sylow Theorem).** Let $P$ be a Sylow $p$-subgroup of $G$, and let $H \le G$ have order a power of $p$. Then $H \subseteq gPg^{-1}$ for some $g \in G$. In particular, any two Sylow $p$-subgroups are conjugate.
+
+_Proof._ Let $H$ act on the left cosets of $P$ by $h * aP = haP$. There are $[G : P] = m$ of them, and $p \nmid m$, so by the lemma some coset $gP$ is fixed: $hgP = gP$ for every $h \in H$. That says $g^{-1}hg \in P$, i.e. $h \in gPg^{-1}$. So $H \subseteq gPg^{-1}$.
+
+Now $gPg^{-1}$ is the image of $P$ under the automorphism "conjugate by $g$" ([Isomorphisms §6](Isomorphisms.md)), so it's a subgroup of order $\lvert P \rvert = p^e$. If $H$ is a Sylow $p$-subgroup too, the two have the same size, so $H = gPg^{-1}$. $\blacksquare$
+
+So there's really only **one** Sylow $p$-subgroup up to change of perspective. And since conjugates of a Sylow are Sylows, the Sylow $p$-subgroups are exactly the conjugates of $P$. That gives a very handy test:
+
+**Corollary.** A Sylow $p$-subgroup $P$ is normal $\iff$ it is the only Sylow $p$-subgroup.
+
+_Proof._ $P$ is normal iff $gPg^{-1} = P$ for all $g$ ([Homomorphisms §7](Homomorphisms.md)) iff $P$ is its only conjugate iff $P$ is the only Sylow $p$-subgroup. $\blacksquare$
+
+### 3.1 Example: back to $S_3$ and $A_4$
+
+In $S_3$, conjugate $P = \{1, y\}$ using $yx = x^2y$:
+$$x\{1, y\}x^{-1} = \{1, x^2y\}, \qquad x^2\{1, y\}x^{-2} = \{1, x^2yx\} = \{1, x^4y\} = \{1, xy\}.$$
+So the three Sylow $2$-subgroups from §2.1 really are one subgroup seen three ways, and none of them is normal. Meanwhile $A_3$ is the only subgroup of order $3$, so it's normal. Both match [Quotient Groups §4.2](QuotientGroups.md).
+
+In $A_4$ there are only three elements of order $2$, so the $V_4$ from §2.1 is the only subgroup of order $4$, hence **normal** in $A_4$. The four subgroups of order $3$ are all conjugate, so none of them is normal.
