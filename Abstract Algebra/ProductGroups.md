@@ -102,3 +102,22 @@ The intuition: two normal subgroups that only overlap in $1$ are _forced_ to com
 All six elements appear, so $HK = C_6$ and $C_6 \cong C_2 \times C_3$, found from the inside. (In general Step 3 shows $\lvert HK \rvert = \lvert H \rvert\,\lvert K \rvert$ for finite groups, so you can check $\lvert H \rvert\,\lvert K \rvert = \lvert G \rvert$ instead of writing a table.)
 
 > **Normality really matters.** In $S_3$, $A_3 = \{1, x, x^2\}$ and $\{1, y\}$ meet only in $1$ and $A_3\{1, y\} = S_3$. But $\{1, y\}$ isn't normal, and indeed $S_3 \not\cong C_3 \times C_2$: the product is abelian, $S_3$ isn't.
+
+### 3.1 Example: $\mathbb{R}^\times \cong C_2 \times \mathbb{R}_{>0}$
+
+Here's an infinite one that clears up a mystery from [Isomorphisms §5](Isomorphisms.md). In $\mathbb{R}^\times = (\mathbb{R} \setminus \{0\}, \cdot)$ take $H = \{1, -1\}$ (the signs) and $K = \mathbb{R}_{>0}$ (the sizes).
+
+**Claim.** $\mathbb{R}^\times \cong \{\pm 1\} \times \mathbb{R}_{>0}$, via $(\varepsilon, r) \mapsto \varepsilon r$.
+
+_Proof._ $\mathbb{R}^\times$ is abelian, so $H$ and $K$ are normal. $H \cap K = \{1\}$, since $-1$ isn't positive. And $HK = \mathbb{R}^\times$, since every nonzero real is $x = (\text{sign of } x) \cdot \lvert x \rvert$. Now apply the proposition. $\blacksquare$
+
+| $x$ | $(\varepsilon, r)$ |
+| --- | ------------------ |
+| $-3$ | $(-1, 3)$ |
+| $-\tfrac12$ | $(-1, \tfrac12)$ |
+| $(-3)(-\tfrac12) = \tfrac32$ | $((-1)(-1),\ 3 \cdot \tfrac12) = (1, \tfrac32)$ |
+
+So multiplying real numbers is literally "multiply the signs, multiply the sizes", two independent jobs side by side. Since $\{\pm 1\} \cong C_2$ and $\mathbb{R}_{>0} \cong (\mathbb{R}, +)$ via $\log$ ([Isomorphisms §1.1](Isomorphisms.md)),
+$$\mathbb{R}^\times \;\cong\; C_2 \times (\mathbb{R}, +).$$
+
+> That's exactly why $\mathbb{R}^\times \not\cong (\mathbb{R}, +)$: the extra $C_2$ factor is where the element of order $2$, namely $-1 \leftrightarrow (-1, 1)$, lives. Throw that factor away and the two groups agree.
