@@ -110,6 +110,21 @@ which is the same as even $+$ even $=$ even, even $+$ odd $=$ odd, odd $+$ odd $
 
 **Why we can't do $S_3/\{1, y\}$.** $\{1, y\}$ isn't normal, and §1.1 showed exactly how the multiplication breaks. There's no group "$S_3/\{1,y\}$".
 
+**$\mathbb{Q}/\mathbb{Z}$: infinite, yet every element has finite order.** $\mathbb{Q}$ is abelian, so $\mathbb{Z}$ is normal and $\mathbb{Q}/\mathbb{Z}$ exists. Two rationals are the same here when they differ by an integer, so each class has exactly one name in $[0, 1)$, and the group is "fractions, added mod $1$".
+
+**Claim.** If $\gcd(a, b) = 1$ and $b \ge 1$, the class $\tfrac{a}{b} + \mathbb{Z}$ has order exactly $b$.
+
+_Proof._ $b \cdot \tfrac{a}{b} = a \in \mathbb{Z}$, so $b$ copies give the identity $0 + \mathbb{Z}$. Conversely, if $k \cdot \tfrac{a}{b} = \tfrac{ka}{b} \in \mathbb{Z}$, then $b \mid ka$, and since $\gcd(a, b) = 1$ this forces $b \mid k$. So no smaller positive $k$ works. $\blacksquare$
+
+| class | order | why |
+| ----- | ----- | --- |
+| $\tfrac12 + \mathbb{Z}$ | $2$ | $\tfrac12 + \tfrac12 = 1 \equiv 0$ |
+| $\tfrac23 + \mathbb{Z}$ | $3$ | $\tfrac23, \tfrac43 \equiv \tfrac13, \tfrac63 \equiv 0$ |
+| $\tfrac{2}{4} + \mathbb{Z}$ | $2$, not $4$ | it's the same class as $\tfrac12$: reduce first! |
+| $\tfrac{5}{6} + \mathbb{Z}$ | $6$ | $\gcd(5, 6) = 1$ |
+
+But the group is infinite: $\tfrac12, \tfrac13, \tfrac14, \dots$ are all different classes, because $\tfrac1m - \tfrac1n$ lies strictly between $-1$ and $1$ and isn't $0$, so it's never an integer. So an infinite group can still have every element of finite order. Compare $\mathbb{R}/\mathbb{Z}$ (see §3.1), where $\sqrt2 + \mathbb{Z}$ has infinite order, since $k\sqrt2 \in \mathbb{Z}$ with $k \ge 1$ would make $\sqrt2$ rational. Picture $\mathbb{Q}/\mathbb{Z}$ as the points of the circle a rational fraction of a full turn round; they are exactly the roots of unity $e^{2\pi i a/b}$.
+
 ## 3. The First Isomorphism Theorem
 
 Here's the payoff. A homomorphism $\varphi$ collapses each coset of its kernel to one point of the image ([Homomorphisms §5.3](Homomorphisms.md)). The quotient $G/\ker\varphi$ also collapses each coset of the kernel to one point. So they should be the same group, and they are.
