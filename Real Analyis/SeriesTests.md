@@ -32,6 +32,22 @@ The even sums climb ($0.5,\ 0.583,\ 0.617, \dots$), the odd sums fall ($1,\ 0.83
 
 Both hypotheses are doing work. Without $a_n \to 0$ the divergence test kills the series (e.g. $1 - 1 + 1 - 1 + \cdots$), and the "decreasing" part is what makes the brackets in the proof non-negative.
 
+**Counterexample: $a_n \to 0$ alone is not enough.** It's tempting to think "alternating, with terms going to $0$" should do it. But let the odd terms shrink like $\frac1k$ and the even terms like $\frac1{k^2}$:
+$$a_{2k-1} = \frac1k, \qquad a_{2k} = \frac{1}{k^2}, \qquad \text{so} \qquad \sum (-1)^{n+1} a_n = 1 - 1 + \frac12 - \frac14 + \frac13 - \frac19 + \frac14 - \frac1{16} + \cdots$$
+Every $a_n > 0$ and $a_n \to 0$ (both the odd and even terms do), but $(a_n)$ is not decreasing: $a_4 = \frac14 < \frac13 = a_5$.
+
+**Claim.** This series diverges.
+
+_Proof._ Pair each forward step with the step back after it:
+$$s_{2n} = \sum_{k=1}^n \left(\frac1k - \frac{1}{k^2}\right) = \left(1 + \frac12 + \cdots + \frac1n\right) - \left(1 + \frac14 + \cdots + \frac{1}{n^2}\right).$$
+The second bracket is a partial sum of the convergent $\sum \frac{1}{k^2}$ (§2), so it's bounded by some $M$. The first is a harmonic partial sum, which is unbounded ([Sequences and Series §4](SequencesAndSeries.md)). So $s_{2n} \ge \left(1 + \cdots + \frac1n\right) - M$ is unbounded, and a convergent sequence is bounded ([Sequences and Series §1.2](SequencesAndSeries.md)), so $(s_n)$ diverges. $\blacksquare$
+
+| $n$          | 1   | 2      | 3        | 4        | 5        |
+| ------------ | --- | ------ | -------- | -------- | -------- |
+| $s_{2n}$     | 0   | 0.25   | 0.472    | 0.660    | 0.820    |
+
+The steps back are just too short: they shrink like $\frac1{k^2}$ while the steps forward only shrink like $\frac1k$, so nothing cancels the harmonic growth. The slow drift upward never stops.
+
 ## 2. The Cauchy Condensation Test
 
 To show the harmonic series diverges, I grouped its terms into blocks of length $1, 2, 4, 8, \dots$ ([Sequences and Series §4](SequencesAndSeries.md)). That trick turns into a general test for series with decreasing terms.
