@@ -127,7 +127,7 @@ $$\delta = \min\left\{1,\ \frac{\varepsilon}{2|c| + 1}\right\}.$$
 If $|x - c| < \delta$, then $|x - c| < 1$, so $|x + c| < 2|c| + 1$ by the scratch work, and also $|x - c| < \frac{\varepsilon}{2|c| + 1}$. Multiplying,
 $$|x^2 - c^2| = |x - c|\,|x + c| < \frac{\varepsilon}{2|c| + 1} \cdot (2|c| + 1) = \varepsilon. \qquad \blacksquare$$
 
-Notice that $\delta$ depends on $c$ as well as on $\varepsilon$: the parabola gets steeper as $|c|$ grows, so further out I need a smaller window to keep $x^2$ within $\varepsilon$ of $c^2$. For instance with $\varepsilon = 1$ my recipe gives $\delta = \frac13$ at $c = 1$ but only $\delta = \frac1{201}$ at $c = 100$. Whether one $\delta$ could work for every $c$ at once is a genuinely different question (for $x^2$ on all of $\mathbb{R}$, it can't).
+Notice that $\delta$ depends on $c$ as well as on $\varepsilon$: the parabola gets steeper as $|c|$ grows, so further out I need a smaller window to keep $x^2$ within $\varepsilon$ of $c^2$. For instance with $\varepsilon = 1$ my recipe gives $\delta = \frac13$ at $c = 1$ but only $\delta = \frac1{201}$ at $c = 100$. Whether one $\delta$ could work for every $c$ at once is a genuinely different question (for $x^2$ on all of $\mathbb{R}$, it can't; see [Uniform Continuity §1](UniformContinuity.md)).
 
 ### 5.1 Limit vs continuity: the domain issue
 
