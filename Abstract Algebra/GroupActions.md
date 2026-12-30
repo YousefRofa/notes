@@ -222,3 +222,31 @@ If some element has order $p^2$, it generates $G$ and $G \cong C_{p^2}$. Otherwi
 - **$p = 2$:** a group of order $4$ is $C_4$ or $C_2 \times C_2 \cong V_4$. That's the classification from [Cyclic Groups §4.3](CyclicGroups.md), now with no multiplication-table case-bashing.
 - **$p = 3$:** a group of order $9$ is $C_9$ or $C_3 \times C_3$, and they're different since every element of $C_3 \times C_3$ has order dividing $3$ ([Product Groups §2](ProductGroups.md)).
 - **$p^3$ is too big:** $D_4$ has order $2^3$ and isn't abelian. The lemma still says something there: $D_4/Z$ has order $8/2 = 4$ (§5.1) and can't be cyclic, so $D_4/Z \cong V_4$.
+
+## 7. Counting orbits
+
+Orbit–Stabilizer counts the points in **one** orbit. Often the real question is "how many orbits are there?", e.g. how many genuinely different ways to colour something are there, if rotated copies count as the same? For $g \in G$ let
+$$\operatorname{Fix}(g) = \{\, s \in S : g * s = s \,\}$$
+be the set of points that $g$ leaves alone.
+
+**Theorem (counting orbits, usually called Burnside's lemma).** If a finite group $G$ acts on a finite set $S$, then
+$$\text{number of orbits} = \frac{1}{\lvert G \rvert} \sum_{g \in G} \lvert \operatorname{Fix}(g) \rvert.$$
+
+_Proof._ Count the pairs $(g, s)$ with $g * s = s$ in two ways. Grouping by $g$ gives $\sum_g \lvert \operatorname{Fix}(g) \rvert$; grouping by $s$ gives $\sum_s \lvert G_s \rvert$. By Orbit–Stabilizer (§3), $\lvert G_s \rvert = \lvert G \rvert / \lvert O_s \rvert$, so
+$$\sum_{g} \lvert \operatorname{Fix}(g) \rvert = \lvert G \rvert \sum_{s \in S} \frac{1}{\lvert O_s \rvert}.$$
+Now split the last sum orbit by orbit: an orbit $O$ has $\lvert O \rvert$ points, each contributing $1/\lvert O \rvert$, so each orbit contributes exactly $1$. So the sum is the number of orbits. $\blacksquare$
+
+In words: the number of orbits is the **average** number of fixed points.
+
+### 7.1 Example: colouring the corners of a square
+
+Colour each corner of the square from §1.1 black or white, so there are $2^4 = 16$ colourings, and let $C_4$ rotate them. A rotation fixes a colouring exactly when the colour is constant along each cycle of its permutation (§1.1), so it fixes $2^{\text{number of cycles}}$ colourings:
+
+| $g$ | cycles on the corners | $\lvert \operatorname{Fix}(g) \rvert$ |
+| --- | --------------------- | ------------------------------------- |
+| $1$ | $(1)(2)(3)(4)$ | $2^4 = 16$ |
+| $\rho$ | $(1\,2\,3\,4)$ | $2^1 = 2$ |
+| $\rho^2$ | $(1\,3)(2\,4)$ | $2^2 = 4$ |
+| $\rho^3$ | $(1\,4\,3\,2)$ | $2^1 = 2$ |
+
+So there are $\dfrac{16 + 2 + 4 + 2}{4} = 6$ colourings up to rotation. Check by hand: all white, one black corner, two adjacent black, two opposite black, three black, all black. Six ✓, and nobody had to list sixteen pictures and sort them into piles.
