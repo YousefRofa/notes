@@ -67,6 +67,21 @@ All six elements show up before we return to $(0, 0)$, so $(1, 1)$ has order $6$
 
 > Non-examples: $C_2 \times C_2 \not\cong C_4$ (§1.1), and $C_2 \times C_4 \not\cong C_8$, since every element has order dividing $\operatorname{lcm}(2, 4) = 4$.
 
+### 2.1 Example: three abelian groups of order $8$
+
+The lemma turns "are these isomorphic?" into bookkeeping. Isomorphisms preserve orders of elements ([Isomorphisms §4](Isomorphisms.md)), so let's count how many elements of each order live in three abelian groups of order $8$:
+
+| order | $C_8$ | $C_2 \times C_4$ | $C_2 \times C_2 \times C_2$ |
+| ----- | ----- | ---------------- | --------------------------- |
+| $1$ | $1$ | $1$ | $1$ |
+| $2$ | $1$ | $3$ | $7$ |
+| $4$ | $2$ | $4$ | $0$ |
+| $8$ | $4$ | $0$ | $0$ |
+
+How the middle column goes, in additive notation $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$: $(i, j)$ has order $\operatorname{lcm}(\lvert i \rvert, \lvert j \rvert)$, and $\lvert j \rvert = 4$ exactly when $j$ is $1$ or $3$. So the order is $4$ for the $2 \cdot 2 = 4$ pairs with $j$ odd, and $2$ for $(1, 0)$, $(0, 2)$, $(1, 2)$. For $C_8 = \langle x \rangle$ use [Cyclic Groups §2](CyclicGroups.md): $x^k$ has order $8/\gcd(8, k)$, so the orders are $8$ for $k = 1, 3, 5, 7$, $4$ for $k = 2, 6$, and $2$ for $k = 4$. And in $C_2 \times C_2 \times C_2$ every element added to itself is $0$.
+
+The columns are all different, so the three groups are pairwise **non-isomorphic**, even though each is a product of cyclic groups with orders multiplying to $8$. For contrast, the non-abelian $D_4$ from [Group Actions §5.1](GroupActions.md) has five elements of order $2$ ($\rho^2$ and the four reflections) and two of order $4$, a fourth pattern again.
+
 ## 3. Spotting a product from the inside
 
 So far I built $G \times G'$ from the outside. But often a group is _already_ a product in disguise, and we want to catch it in the act. §2 says $C_6 \cong C_2 \times C_3$, so where are the $C_2$ and the $C_3$ hiding inside $C_6$?
