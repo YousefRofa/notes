@@ -95,3 +95,30 @@ $$x\{1, y\}x^{-1} = \{1, x^2y\}, \qquad x^2\{1, y\}x^{-2} = \{1, x^2yx\} = \{1, 
 So the three Sylow $2$-subgroups from §2.1 really are one subgroup seen three ways, and none of them is normal. Meanwhile $A_3$ is the only subgroup of order $3$, so it's normal. Both match [Quotient Groups §4.2](QuotientGroups.md).
 
 In $A_4$ there are only three elements of order $2$, so the $V_4$ from §2.1 is the only subgroup of order $4$, hence **normal** in $A_4$. The four subgroups of order $3$ are all conjugate, so none of them is normal.
+
+## 4. How many Sylow subgroups are there?
+
+§3 says the Sylow $p$-subgroups are all conjugate. Counting them turns out to be the most useful part of the whole story. Write $s_p$ for the number of Sylow $p$-subgroups, and for a subgroup $H$ let
+$$N(H) = \{\, g \in G : gHg^{-1} = H \,\}$$
+be its **normalizer**: the stabilizer of $H$ when $G$ acts on its subgroups by conjugation. It's a subgroup containing $H$, and $H$ is normal in $N(H)$ by construction.
+
+**Theorem (Third Sylow Theorem).** If $\lvert G \rvert = p^e m$ with $p \nmid m$, then $s_p$ divides $m$ and $s_p \equiv 1 \pmod p$.
+
+_Proof._ **Divides $m$.** Let $G$ act by conjugation on the set of Sylow $p$-subgroups. By §3 there's only one orbit, so Orbit–Stabilizer gives $s_p = [G : N(P)]$. Since $P \le N(P) \le G$,
+$$m = [G : P] = \frac{\lvert G \rvert}{\lvert N(P) \rvert} \cdot \frac{\lvert N(P) \rvert}{\lvert P \rvert} = s_p \cdot [N(P) : P],$$
+so $s_p \mid m$.
+
+**$\equiv 1$ mod $p$.** Now let only $P$ act on the Sylow $p$-subgroups by conjugation. Orbit sizes divide $\lvert P \rvert = p^e$, so they're $1$ or multiples of $p$, and $P$ itself is a fixed point. Suppose $Q$ is fixed too: $hQh^{-1} = Q$ for every $h \in P$, i.e. $P \subseteq N(Q)$. Then $P$ and $Q$ are both subgroups of order $p^e$ in the group $N(Q)$, and $p^e$ is still the biggest power of $p$ dividing $\lvert N(Q) \rvert$, so both are Sylow $p$-subgroups **of $N(Q)$**. But $Q$ is normal in $N(Q)$, so by the corollary in §3 it's the only one there, so $P = Q$. Exactly one fixed point, everything else in chunks of $p$: $s_p \equiv 1 \pmod p$. $\blacksquare$
+
+### 4.1 Example: predicting $S_3$ and $A_4$
+
+The theorem gives a short list of candidates before we look inside the group at all:
+
+| $G$ | $p$ | $m$ | $s_p \mid m$ and $s_p \equiv 1$ | actual $s_p$ |
+| --- | --- | --- | ------------------------------- | ------------ |
+| $S_3$ | $2$ | $3$ | $1$ or $3$ | $3$ (§3.1) |
+| $S_3$ | $3$ | $2$ | only $1$ | $1$ |
+| $A_4$ | $2$ | $3$ | $1$ or $3$ | $1$ (§3.1) |
+| $A_4$ | $3$ | $4$ | $1$ or $4$ | $4$ |
+
+The second row is the fun one: $2 \not\equiv 1 \pmod 3$, so the theorem **alone** proves $A_3$ is the unique, hence normal, subgroup of order $3$ in $S_3$. For the last row, $A_4$ has eight $3$-cycles and each subgroup of order $3$ holds two of them, so $s_3 = 4$, and then $[A_4 : N(P)] = 4$ means $N(P) = P$: a subgroup of order $3$ is its own normalizer.
