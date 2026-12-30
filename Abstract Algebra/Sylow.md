@@ -45,6 +45,18 @@ _Proof._ Write it as a product of fractions,
 $$\binom{n}{p^e} = \prod_{k=0}^{p^e - 1} \frac{n - k}{p^e - k}.$$
 I claim $n - k$ and $p^e - k$ contain exactly the same power of $p$. For $k = 0$ both contain $p^e$ exactly (as $p \nmid m$). For $1 \le k < p^e$, say $p^v$ exactly divides $k$, so $v < e$. Then $p^v$ divides both $n - k$ and $p^e - k$, but $p^{v+1}$ divides $n$ and $p^e$ and not $k$, so it divides neither. So the top product $\prod (n - k)$ and the bottom product $\prod (p^e - k)$ contain the same power of $p$, which cancels completely, and the integer $\binom{n}{p^e}$ has no factor of $p$ left. $\blacksquare$
 
+**Example: $n = 12$, $p = 2$.** Here $p^e = 4$ and $m = 3$, and the product has four factors:
+$$\binom{12}{4} = \frac{12}{4} \cdot \frac{11}{3} \cdot \frac{10}{2} \cdot \frac{9}{1}.$$
+
+| $k$ | $n - k$ | $p^e - k$ | power of $2$ in both |
+| --- | ------- | --------- | -------------------- |
+| $0$ | $12 = 2^2 \cdot 3$ | $4 = 2^2$ | $2^2$ |
+| $1$ | $11$ | $3$ | $2^0$ |
+| $2$ | $10 = 2 \cdot 5$ | $2$ | $2^1$ |
+| $3$ | $9$ | $1$ | $2^0$ |
+
+Each row matches, so all the $2$s cancel row by row and $\binom{12}{4} = \dfrac{3 \cdot 11 \cdot 5 \cdot 9}{1 \cdot 3 \cdot 1 \cdot 1} = 495$, which is odd. Notice the individual fractions don't have to be integers ($\tfrac{11}{3}$ isn't); the lemma only tracks the factors of $p$. The intuition: $n - k$ and $p^e - k$ are both "$k$ steps below a multiple of $p^e$", and for $k < p^e$ that's all that decides how many $p$s they contain.
+
 **Theorem (First Sylow Theorem).** $G$ has a Sylow $p$-subgroup.
 
 _Proof._ Let $G$ act by left multiplication, $g * U = gU$, on the set $\mathcal{S}$ of all **subsets** $U \subseteq G$ with $p^e$ elements. ($gU$ still has $p^e$ elements, since $u \mapsto gu$ is injective.) By the lemma $p \nmid \lvert \mathcal{S} \rvert$. The orbits partition $\mathcal{S}$ ([Group Actions §2](GroupActions.md)), so they can't all have size divisible by $p$: pick $U$ whose orbit $O_U$ has $p \nmid \lvert O_U \rvert$, and let $H = \{\, g : gU = U \,\}$ be its stabilizer, a subgroup.
