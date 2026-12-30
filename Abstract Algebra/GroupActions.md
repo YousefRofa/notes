@@ -89,6 +89,28 @@ Let $C_4 = \{1, \rho, \rho^2, \rho^3\}$ act on three different sets attached to 
 
 For the diagonals: $\rho$ turns $d_{13}$ into $d_{24}$, while $\rho^2$ swaps corners $1 \leftrightarrow 3$, so it flips $d_{13}$ end to end but leaves it as the same line. The more a point gets moved around, the fewer elements fix it. And look at the sizes: $4 \cdot 1 = 2 \cdot 2 = 1 \cdot 4 = 4 = \lvert C_4 \rvert$ every time. That's not a coincidence either, it's the next section.
 
+### 2.2 Stabilizers along an orbit are conjugate
+
+The table above shows one stabilizer per orbit, as if it didn't matter which point we picked. It doesn't, up to conjugation:
+
+**Proposition.** If $t = g * s$, then $G_t = g\,G_s\,g^{-1}$.
+
+_Proof._ If $h \in G_s$, then
+$$(ghg^{-1}) * t = (ghg^{-1}g) * s = g * (h * s) = g * s = t,$$
+so $ghg^{-1} \in G_t$, which shows $gG_sg^{-1} \subseteq G_t$. Since $s = g^{-1} * t$, the same argument with $g^{-1}$ in place of $g$ gives $g^{-1}G_tg \subseteq G_s$, i.e. $G_t \subseteq gG_sg^{-1}$. $\blacksquare$
+
+Intuition: to fix $t$, walk back to $s$, do something that fixes $s$, then walk forward again. In particular every point of an orbit has a stabilizer of the same size, which Orbit–Stabilizer (§3) needs to be true anyway.
+
+**Example: $S_3$ on the corners of a triangle.** With $x = (1\,2\,3)$ and $y = (1\,2)$ from [Groups §8.2](Groups.md), each corner is fixed by exactly one reflection:
+
+| Corner | Stabilizer | Relation |
+| ------ | ---------- | -------- |
+| $3$ | $\{1, y\}$ | start here |
+| $1 = x * 3$ | $\{1, x^2y\}$ | $= x\{1, y\}x^{-1}$, since $xyx^{-1} = x^2y$ |
+| $2 = x * 1$ | $\{1, xy\}$ | $= x\{1, x^2y\}x^{-1}$, since $x(x^2y)x^{-1} = yx^2 = xy$ |
+
+(The conjugations are the ones computed in [Quotient Groups §4.2](QuotientGroups.md).) So the three subgroups of order $2$ are conjugate because they are the stabilizers of three corners in one orbit. And when $G$ is abelian, conjugation does nothing, so all points of an orbit have the **same** stabilizer: that's why both diagonals in §2.1 are fixed by exactly $\{1, \rho^2\}$.
+
 ## 3. The Orbit–Stabilizer Theorem
 
 **Theorem (Orbit–Stabilizer).** Let $G$ act on $S$ and let $s \in S$. Then
