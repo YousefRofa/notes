@@ -199,3 +199,26 @@ Conjugate using the relabelling rule of [Homomorphisms §6.1](Homomorphisms.md),
 (A diagonal reflection can't be conjugate to an edge reflection: one is a single swap, the other is two swaps.) So
 $$8 = 1 + 1 + 2 + 2 + 2,$$
 and the centre is $Z = \{1, \rho^2\}$, of order $2$ ✓. Geometrically: the half-turn is the one non-trivial symmetry that looks the same from every point of view. Compare $S_3$, where $6 = 1 + 2 + 3$ has a lone $1$. That's allowed there because $6$ isn't a prime power.
+
+## 6. Groups of order $p^2$ are abelian
+
+§5 says a $p$-group has a non-trivial centre. With one more lemma, that's enough to classify groups of order $p^2$ completely. ($Z$ is always normal, since $gzg^{-1} = z$ for $z \in Z$, so $G/Z$ makes sense.)
+
+**Lemma.** If $G/Z$ is cyclic, then $G$ is abelian.
+
+_Proof._ Say $G/Z = \langle aZ \rangle$. Every $g$ lies in some coset $a^iZ$, so $g = a^iz$ with $z \in Z$. Take $g = a^iz$ and $h = a^jw$ with $z, w \in Z$. Central elements slide past anything, so
+$$gh = a^i z\, a^j w = a^{i+j} zw, \qquad hg = a^j w\, a^i z = a^{i+j} wz = a^{i+j} zw. \qquad \blacksquare$$
+
+So $G/Z$ is never cyclic unless it's trivial: the centre can't be "almost everything".
+
+**Theorem.** If $\lvert G \rvert = p^2$, then $G$ is abelian, and $G \cong C_{p^2}$ or $G \cong C_p \times C_p$.
+
+_Proof._ By §5, $\lvert Z \rvert$ is $p$ or $p^2$. If it were $p$, then $G/Z$ would have order $p$, so it would be cyclic ([Lagrange §4](Lagrange.md), Corollary 3), so $G$ would be abelian by the lemma. But then $Z = G$ has order $p^2$, a contradiction. So $Z = G$ and $G$ is abelian.
+
+If some element has order $p^2$, it generates $G$ and $G \cong C_{p^2}$. Otherwise every $a \neq 1$ has order $p$ (orders divide $p^2$). Pick $a \neq 1$, let $H = \langle a \rangle$, pick $b \notin H$ and let $K = \langle b \rangle$. Then $H \cap K$ is a subgroup of $K$, so it has order $1$ or $p$; it can't be all of $K$, since $b \notin H$. So $H \cap K = \{1\}$, both are normal ($G$ is abelian), and $\lvert H \rvert\,\lvert K \rvert = p^2 = \lvert G \rvert$, so $G \cong H \times K \cong C_p \times C_p$ by [Product Groups §3](ProductGroups.md). $\blacksquare$
+
+### 6.1 Examples
+
+- **$p = 2$:** a group of order $4$ is $C_4$ or $C_2 \times C_2 \cong V_4$. That's the classification from [Cyclic Groups §4.3](CyclicGroups.md), now with no multiplication-table case-bashing.
+- **$p = 3$:** a group of order $9$ is $C_9$ or $C_3 \times C_3$, and they're different since every element of $C_3 \times C_3$ has order dividing $3$ ([Product Groups §2](ProductGroups.md)).
+- **$p^3$ is too big:** $D_4$ has order $2^3$ and isn't abelian. The lemma still says something there: $D_4/Z$ has order $8/2 = 4$ (§5.1) and can't be cyclic, so $D_4/Z \cong V_4$.
