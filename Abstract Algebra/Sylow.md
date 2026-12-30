@@ -122,3 +122,26 @@ The theorem gives a short list of candidates before we look inside the group at 
 | $A_4$ | $3$ | $4$ | $1$ or $4$ | $4$ |
 
 The second row is the fun one: $2 \not\equiv 1 \pmod 3$, so the theorem **alone** proves $A_3$ is the unique, hence normal, subgroup of order $3$ in $S_3$. For the last row, $A_4$ has eight $3$-cycles and each subgroup of order $3$ holds two of them, so $s_3 = 4$, and then $[A_4 : N(P)] = 4$ means $N(P) = P$: a subgroup of order $3$ is its own normalizer.
+
+## 5. Using the count: every group of order $15$ is cyclic
+
+Here's the payoff. Knowing only $\lvert G \rvert$, the Sylow theorems can pin down the whole group.
+
+**Theorem.** Every group of order $15$ is cyclic.
+
+_Proof._ Here $15 = 3 \cdot 5$. By §4, $s_5$ divides $3$ and $s_5 \equiv 1 \pmod 5$; the divisors of $3$ are $1$ and $3$, and $3 \not\equiv 1$, so $s_5 = 1$. Likewise $s_3$ divides $5$ and $s_3 \equiv 1 \pmod 3$, and $5 \equiv 2$, so $s_3 = 1$. So there's a unique $P$ of order $3$ and a unique $Q$ of order $5$, and both are normal (corollary in §3).
+
+$P \cap Q$ is a subgroup of both, so its order divides $\gcd(3, 5) = 1$. And $\lvert P \rvert\,\lvert Q \rvert = 15 = \lvert G \rvert$, so $PQ = G$ ([Product Groups §3](ProductGroups.md)). So
+$$G \cong P \times Q \cong C_3 \times C_5 \cong C_{15},$$
+using that groups of prime order are cyclic ([Lagrange §4](Lagrange.md), Corollary 3) and that $\gcd(3, 5) = 1$ ([Product Groups §2](ProductGroups.md)). $\blacksquare$
+
+The same argument works for $\lvert G \rvert = pq$ with primes $p < q$ whenever $p \nmid q - 1$: $s_q \mid p$ and $p < q$ forces $s_q = 1$, and $s_p \mid q$ with $q \not\equiv 1 \pmod p$ forces $s_p = 1$. When $p \mid q - 1$ the recipe can break:
+
+| $\lvert G \rvert$ | $s_p$ for the smaller prime | $s_q$ | conclusion |
+| ----------------- | --------------------------- | ----- | ---------- |
+| $15 = 3 \cdot 5$ | $1$ | $1$ | cyclic |
+| $35 = 5 \cdot 7$ | $1$ ($7 \equiv 2$ mod $5$) | $1$ | cyclic, $C_{35}$ |
+| $6 = 2 \cdot 3$ | $1$ or $3$ | $1$ | $3$ happens: $S_3$ |
+| $21 = 3 \cdot 7$ | $1$ or $7$ | $1$ | $7 \equiv 1$ mod $3$, and a non-abelian group of order $21$ exists |
+
+> So $S_3$ is no accident: it lives exactly in the loophole $3 \equiv 1 \pmod 2$ that the theorem leaves open. Even then $s_q = 1$ always, so the bigger Sylow subgroup ($A_3$ in $S_3$) is always normal.
