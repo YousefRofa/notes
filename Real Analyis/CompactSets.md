@@ -60,7 +60,31 @@ It's fun to also see the sequence definition directly. Take any sequence $(x_n)$
 
 One extra point is the whole difference between the first two rows: $0$ is the only limit point of $\{\frac1n\}$, and compactness just asks for it to be included.
 
-Closed-and-bounded is the test I'll actually use, but the sequence definition is the one that carries over to fancier spaces, where "closed and bounded" is no longer enough. Abbott also gives a third equivalent version in terms of open covers (the Heine–Borel Theorem), which I'll come back to.
+Closed-and-bounded is the test I'll actually use, but the sequence definition is the one that carries over to fancier spaces, where "closed and bounded" is no longer enough. Abbott also gives a third equivalent version in terms of open covers (the Heine–Borel Theorem), which is §3.
+
+## 3. Open covers
+
+The sequence definition is about **points** piling up. There's a third way to say "compact" that's about **sets** instead, and it's the version that topologists actually take as the definition.
+
+**Definition.** An **open cover** of $A \subseteq \mathbb{R}$ is a collection $\{O_\lambda : \lambda \in \Lambda\}$ of open sets with $A \subseteq \bigcup_{\lambda} O_\lambda$. A **finite subcover** is a finite subcollection $O_{\lambda_1}, \dots, O_{\lambda_n}$ that still covers $A$.
+
+I picture each $O_\lambda$ as an umbrella, and $A$ as a crowd standing in the rain. An open cover keeps everyone dry; a finite subcover does it with finitely many umbrellas.
+
+**Example: $(0, 1)$ has an open cover with no finite subcover.** Let $O_n = \left(\frac1n, 1\right)$ for $n \ge 2$.
+
+_Proof._ _It's a cover:_ if $x \in (0, 1)$, the Archimedean property ([The Real Numbers §4.2](TheRealNumbers.md)) gives $n$ with $\frac1n < x$, and $n \ge 2$ because $x < 1$. So $x \in O_n$.
+
+_No finite subcover:_ the sets are nested, $O_2 \subseteq O_3 \subseteq \cdots$, so the union of finitely many of them, $O_{n_1}, \dots, O_{n_k}$, is just the biggest one, $O_N = \left(\frac1N, 1\right)$ with $N = \max\{n_1, \dots, n_k\}$. That misses $\frac{1}{2N} \in (0, 1)$. $\blacksquare$
+
+Every umbrella stops short of $0$, so the people near the missing endpoint keep needing new ones. It's the "escape through the edge" from §1 again, and escaping to infinity shows up too:
+
+| Set           | Open cover                                      | Why no finite subcover                           |
+| ------------- | ----------------------------------------------- | ------------------------------------------------ |
+| $(0, 1)$      | $\left(\frac1n, 1\right)$, $n \ge 2$            | finitely many only reach down to $\frac1N$       |
+| $[0, \infty)$ | $(-1, n)$, $n \in \mathbb{N}$                   | finitely many only reach up to $N$               |
+| $\mathbb{Z}$  | $\left(n - \frac12, n + \frac12\right)$, $n \in \mathbb{Z}$ | each umbrella covers just one integer |
+
+None of these three sets is compact, and that's no coincidence: the Heine–Borel Theorem says that in $\mathbb{R}$, a set is compact exactly when **every** open cover has a finite subcover.
 
 ## Summary
 
