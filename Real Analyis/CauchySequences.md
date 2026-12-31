@@ -89,6 +89,35 @@ The Cauchy Criterion joins a family of results that all say "$\mathbb{R}$ has no
 
 All five fail in $\mathbb{Q}$, and the $\sqrt 2$ hole is the counterexample every time. In fact they're all equivalent ways of stating completeness, with one small caveat: to get back from NIP or the Cauchy Criterion to AoC, you also need to assume the Archimedean property (which AoC gives for free, [The Real Numbers §4.2](TheRealNumbers.md)).
 
+### 2.3 When shrinking steps _are_ enough
+
+§1.1 showed that $|a_{n+1} - a_n| \to 0$ is not enough to be Cauchy. But if the steps shrink **geometrically**, it is, and that gives a convergence test for recursive sequences that aren't monotone.
+
+**Claim (contractive sequences).** Suppose there's a constant $0 < c < 1$ with
+$$|a_{n+2} - a_{n+1}| \le c\,|a_{n+1} - a_n| \qquad \text{for all } n.$$
+Then $(a_n)$ is Cauchy, and so it converges.
+
+_Proof._ Let $d = |a_2 - a_1|$. Applying the hypothesis over and over (induction) gives $|a_{k+1} - a_k| \le c^{k-1} d$. Now for $m > n$, break the jump from $a_n$ to $a_m$ into single steps:
+$$|a_m - a_n| \le \sum_{k=n}^{m-1} |a_{k+1} - a_k| \le d\left(c^{n-1} + c^{n} + \cdots + c^{m-2}\right) \le \frac{d\,c^{n-1}}{1 - c},$$
+since a partial sum of a geometric series with positive terms is at most the full sum $c^{n-1} \cdot \frac{1}{1-c}$ ([Sequences and Series §4](SequencesAndSeries.md)). Also $c^{n-1} \to 0$ (same place), so given $\varepsilon > 0$ there's $N$ with $\frac{d\,c^{N-1}}{1 - c} < \varepsilon$. Then $m > n \ge N$ gives $|a_m - a_n| \le \frac{d\,c^{n-1}}{1-c} \le \frac{d\,c^{N-1}}{1-c} < \varepsilon$. By the Cauchy Criterion, $(a_n)$ converges. $\blacksquare$
+
+The harmonic partial sums don't qualify: their steps $\frac{1}{n+1}$ shrink by the ratio $\frac{n+1}{n+2}$, which creeps up to $1$, so no single $c < 1$ works.
+
+**Example: $a_1 = 1$, $a_{n+1} = \dfrac{1}{1 + a_n}$.** The terms are $1, \frac12, \frac23, \frac35, \frac58, \frac{8}{13}, \dots$ (ratios of consecutive Fibonacci numbers!), and they zig-zag, so MCT can't be applied to the whole sequence.
+
+_Trapped in $[\frac12, 1]$:_ $a_1 = 1$, and if $a_n \in [\frac12, 1]$ then $1 + a_n \in [\frac32, 2]$, so $a_{n+1} \in [\frac12, \frac23]$.
+
+_Contractive:_ subtracting two consecutive steps of the recursion,
+$$a_{n+2} - a_{n+1} = \frac{1}{1 + a_{n+1}} - \frac{1}{1 + a_n} = \frac{a_n - a_{n+1}}{(1 + a_n)(1 + a_{n+1})},$$
+and the denominator is at least $\left(\frac32\right)^2 = \frac94$. So the claim applies with $c = \frac49$, and $a_n \to L$ for some $L$, with $L \in [\frac12, 1]$ by the Order Limit Theorem. Now taking limits in the recursion is legal: $L = \frac{1}{1 + L}$, so $L^2 + L - 1 = 0$, and the positive root is $L = \frac{\sqrt 5 - 1}{2} \approx 0.618$. $\blacksquare$
+
+| $n$                              | 1     | 2      | 3       | 4       | 5        |
+| -------------------------------- | ----- | ------ | ------- | ------- | -------- |
+| $a_n$                            | 1     | 0.5    | 0.667   | 0.6     | 0.625    |
+| $\lvert a_{n+1} - a_n \rvert$    | 0.5   | 0.167  | 0.067   | 0.025   | 0.0096   |
+
+Each gap is between a third and $0.4$ times the one before, comfortably under the guaranteed $\frac49 \approx 0.44$.
+
 ## 3. Payoff: convergence tests for series
 
 A series converges when its partial sums $s_n = a_1 + \cdots + a_n$ converge ([Sequences and Series §4](SequencesAndSeries.md)). For series I almost never know the sum in advance, so the Cauchy Criterion is exactly the right tool. This is the start of Abbott's section 2.7.
