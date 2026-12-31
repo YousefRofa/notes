@@ -48,8 +48,29 @@ so $|\sqrt x - \sqrt y| \le \sqrt{|x - y|}$. Given $\varepsilon > 0$, $\delta = 
 
 The vertical bit at $0$ just makes $\delta$ smaller ($\varepsilon^2$ instead of a multiple of $\varepsilon$), not zero. Compare $\frac1x$ on $(0, 1]$, which is continuous but has the hole at $0$: the pairs $x_n = \frac1n$, $y_n = \frac{1}{n+1}$ get closer while $\frac{1}{y_n} - \frac{1}{x_n} = 1$, so by the lemma in §1 it is **not** uniformly continuous. The missing endpoint is exactly where the bad pairs pile up.
 
+### 2.1 The converse is false
+
+The theorem says compact domain $\Rightarrow$ uniformly continuous. It's tempting to also read it the other way, "uniform continuity only happens on compact sets", but $3x + 1$ on $\mathbb{R}$ (§1) already breaks that. A more interesting example is $\sqrt x$ again, now on the whole half-line.
+
+**Claim.** $\sqrt x$ is uniformly continuous on $[0, \infty)$, which is not compact (it isn't bounded).
+
+_Proof._ Look back at the inequality $|\sqrt x - \sqrt y| \le \sqrt{|x - y|}$ from §2. Its proof only used $0 \le y \le x$, never $x \le 1$, so it holds for **all** $x, y \ge 0$. Hence $\delta = \varepsilon^2$ works on all of $[0, \infty)$: if $|x - y| < \varepsilon^2$, then $|\sqrt x - \sqrt y| \le \sqrt{|x - y|} < \varepsilon$. $\blacksquare$
+
+Compare with $x^2$, which fails on the same domain: the pairs $n + \frac1n$ and $n$ from §1 all live in $[0, \infty)$. The difference is which way the steepness goes. The slope of $\sqrt x$ is $\frac{1}{2\sqrt x}$, which **shrinks** as $x \to \infty$, so far out the graph is flatter and any $\delta$ that works near $0$ works there too. The slope of $x^2$ grows without bound.
+
+| Function     | Domain          | Compact? | Uniformly continuous?  |
+| ------------ | --------------- | -------- | ---------------------- |
+| $\sqrt x$    | $[0, 1]$        | yes      | yes (by §2)            |
+| $\sqrt x$    | $[0, \infty)$   | no       | yes, $\delta = \varepsilon^2$ |
+| $3x + 1$     | $\mathbb{R}$    | no       | yes, $\delta = \frac\varepsilon3$ |
+| $x^2$        | $[0, \infty)$   | no       | no                     |
+| $\frac1x$    | $(0, 1]$        | no       | no                     |
+
+So compactness is a **sufficient** condition, not a necessary one. When it's missing, I have to look at the function itself.
+
 ## Summary
 
 - **Uniformly continuous:** one $\delta$ for each $\varepsilon$ that works at every point. Same ingredients as continuity, but $\delta$ is chosen before the point.
 - To disprove it, find $|x_n - y_n| \to 0$ with $|f(x_n) - f(y_n)| \ge \varepsilon_0$: e.g. $x^2$ on $\mathbb{R}$, $\frac1x$ on $(0, 1]$.
 - Continuous on a compact set $\Rightarrow$ uniformly continuous, e.g. $\sqrt x$ on $[0, 1]$ with $\delta = \varepsilon^2$.
+- Not conversely: $\sqrt x$ is uniformly continuous on the non-compact $[0, \infty)$.
