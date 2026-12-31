@@ -86,8 +86,31 @@ Every umbrella stops short of $0$, so the people near the missing endpoint keep 
 
 None of these three sets is compact, and that's no coincidence: the Heine–Borel Theorem says that in $\mathbb{R}$, a set is compact exactly when **every** open cover has a finite subcover.
 
+### 3.1 The Heine–Borel Theorem
+
+The hard direction says closed and bounded sets always get away with finitely many umbrellas.
+
+**Theorem.** If $K \subseteq \mathbb{R}$ is closed and bounded, then every open cover of $K$ has a finite subcover.
+
+_Proof._ Suppose some open cover $\{O_\lambda\}$ of $K$ has no finite subcover. Call a subset of $K$ **bad** if no finitely many of the $O_\lambda$ cover it. So $K$ is bad, and bad sets are nonempty (finitely many sets, even none, cover $\emptyset$).
+
+_Bisect._ $K$ is bounded, so $K \subseteq I_0 = [-M, M]$ for some $M$. Split $I_0$ into its two closed halves. If $K \cap (\text{left half})$ and $K \cap (\text{right half})$ were both covered by finitely many $O_\lambda$, then together those finitely many sets would cover $K$. So at least one half, call it $I_1$, has $K \cap I_1$ bad. Repeat forever: closed intervals $I_0 \supseteq I_1 \supseteq I_2 \supseteq \cdots$ with $\text{length}(I_k) = \frac{M}{2^{k-1}}$ and every $K \cap I_k$ bad.
+
+_Find the trouble spot._ By the Nested Interval Property ([The Real Numbers §4.1](TheRealNumbers.md)) some $x$ lies in every $I_k$. It's in $K$: pick $x_k \in K \cap I_k$ (nonempty, being bad); both $x_k$ and $x$ are in $I_k$, so $|x_k - x| \le \frac{M}{2^{k-1}} \to 0$, and $K$ is closed, so the limit $x$ of $(x_k)$ is in $K$.
+
+_One umbrella is enough there._ Since $x \in K$, it's in some $O_{\lambda_0}$, which is open, so $V_\varepsilon(x) \subseteq O_{\lambda_0}$ for some $\varepsilon > 0$. Choose $k$ with $\frac{M}{2^{k-1}} < \varepsilon$ (Archimedean property, using $2^{k-1} \ge k$). Every point of $I_k$ is within $\text{length}(I_k) < \varepsilon$ of $x$, so $I_k \subseteq V_\varepsilon(x) \subseteq O_{\lambda_0}$. Then the single set $O_{\lambda_0}$ covers $K \cap I_k$, which was supposed to be bad. Contradiction. $\blacksquare$
+
+It's the Bolzano–Weierstrass bisection again ([Monotone Sequences and Subsequences §2.2](MonotoneAndSubsequences.md)), but now I'm binary-searching for **where the trouble is**. Closedness keeps the trouble spot inside $K$, and then one umbrella over it covers a whole tiny interval.
+
+**Example: plug the hole in §3's cover.** Cover $[0, 1]$ by the sets $\left(\frac1n, 2\right)$ for $n \ge 2$, plus one more set $\left(-\frac{1}{10}, \frac{1}{10}\right)$, which I need for the point $0$. The theorem promises a finite subcover, and here it is:
+$$\left(-\tfrac{1}{10}, \tfrac{1}{10}\right) \cup \left(\tfrac{1}{11}, 2\right) = \left(-\tfrac{1}{10}, 2\right) \supseteq [0, 1].$$
+In $(0, 1)$ the people near $0$ needed ever more umbrellas. Once $0$ itself is in the set, it needs an umbrella of its own, and since that umbrella is open it shelters a whole neighbourhood $\left[0, \frac{1}{10}\right)$, so two umbrellas do the whole job.
+
+The converse holds too (for bounded: the cover $(-n, n)$, $n \in \mathbb{N}$, must have a finite subcover, so $K \subseteq (-N, N)$; closed takes a little more work). So in $\mathbb{R}$ all three versions agree: every sequence has a subsequence converging in $K$ $\iff$ closed and bounded $\iff$ every open cover has a finite subcover.
+
 ## Summary
 
 - **Compact:** every sequence in $K$ has a subsequence converging to a point of $K$.
 - It rules out escaping to infinity (bounded) and escaping through the edge (closed).
+- **Heine–Borel:** closed and bounded $\Rightarrow$ every open cover has a finite subcover (bisect to find the trouble spot, then one open set swallows a tiny interval around it). $(0, 1)$ fails this with the cover $\left(\frac1n, 1\right)$.
 - In $\mathbb{R}$: compact $\iff$ closed and bounded. So $[a, b]$, finite sets and the Cantor set are compact; $(0, 1]$, $[0, \infty)$ and $\mathbb{Q} \cap [0, 1]$ are not.
