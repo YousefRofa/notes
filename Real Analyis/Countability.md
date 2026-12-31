@@ -102,9 +102,28 @@ So the Cantor set is
 
 This shows that "size" in the sense of counting and "size" in the sense of length are completely different things.
 
+### 4.5 It contains no interval
+
+That last bullet deserves a proof, since uncountably many points could in principle clump together into a little interval somewhere. They don't.
+
+**Claim.** If $a < b$, then $C$ does not contain the interval $(a, b)$.
+
+_Proof._ Suppose $(a, b) \subseteq C$. Choose $n$ with $3^{-n} < b - a$ (Archimedean property, using $3^n \ge n$). Then $(a, b) \subseteq C \subseteq C_n$, and $C_n$ is $2^n$ disjoint closed pieces of length $3^{-n}$ (§4.1). The midpoint $m = \frac{a + b}{2}$ lies in one of them, say $J = [c, d]$ with $d - c = 3^{-n}$.
+
+Since $(a, b)$ is longer than $J$, it sticks out on at least one side: if $c \le a$ and $b \le d$, I'd get $b - a \le d - c = 3^{-n}$. Say $b > d$ (the case $a < c$ is the mirror image). The pieces of $C_n$ are finitely many disjoint closed intervals, so right after $d$ there's a stretch $(d, e)$ with no point of $C_n$ in it: a removed gap, or the outside of $[0, 1]$ if $d = 1$. Pick $x$ with $d < x < \min\{b, e\}$. Then $a < m \le d < x < b$, so $x \in (a, b)$, but $x \notin C_n$. Contradiction. $\blacksquare$
+
+**Example.** Could $C$ contain $(0.24, 0.27)$, a tiny interval around $\frac14 \in C$? Its length $0.03$ beats $3^{-4} = \frac{1}{81} \approx 0.0123$, so look at $C_4$. Reading off the ternary digits $\frac14 = 0.0202\ldots_3$, the piece of $C_4$ containing $\frac14$ starts at $0.0202_3 = \frac{20}{81}$:
+
+| Stretch                                  | Decimal               | In $C_4$? |
+| ---------------------------------------- | --------------------- | --------- |
+| $\left[\frac{20}{81}, \frac{21}{81}\right]$ | $[0.2469, 0.2593]$ | yes, contains $\frac14$ |
+| $\left(\frac{21}{81}, \frac{24}{81}\right)$ | $(0.2593, 0.2963)$ | no, a removed gap |
+
+So $0.26$ already falls into a gap, even though it's only $0.01$ away from a point of $C$. Every point of $C$ is like that: arbitrarily close to points that were thrown out. The Cantor set is pure dust.
+
 ## Summary
 
 - Same cardinality = bijection. Countable = can be listed as $a_1, a_2, \dots$
 - $\mathbb{N}, \mathbb{Z}, \mathbb{Q}$ are countable; $\mathbb{R}$ is not (NIP proof or diagonal argument).
 - So the irrationals are uncountable, and every open interval is the same size as $\mathbb{R}$.
-- The Cantor set has length 0 but cardinality of $\mathbb{R}$: its points are exactly the ternary expansions with digits 0 and 2.
+- The Cantor set has length 0 but cardinality of $\mathbb{R}$: its points are exactly the ternary expansions with digits 0 and 2. It contains no interval at all, however short.
