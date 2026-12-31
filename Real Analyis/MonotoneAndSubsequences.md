@@ -53,6 +53,25 @@ Since $L > 0$, $L = \sqrt 2$. $\blacksquare$
 
 Watch the order of the logic: I had to know the limit **exists** before I could "take limits on both sides". Doing that trick on a divergent sequence gives nonsense. For example $b_1 = 1$, $b_{n+1} = 2b_n$ "satisfies" $L = 2L$, so "$L = 0$", but obviously $b_n = 2^{n-1} \to \infty$.
 
+**Another one: nested square roots.** What is $\sqrt{2 + \sqrt{2 + \sqrt{2 + \cdots}}}$? To make sense of it, define
+$$a_1 = \sqrt 2, \qquad a_{n+1} = \sqrt{2 + a_n},$$
+so $a_2 = \sqrt{2 + \sqrt 2}$, $a_3 = \sqrt{2 + \sqrt{2 + \sqrt 2}}$, and so on. Same recipe as before: bounded, monotone, then take limits.
+
+_Bounded above by $2$._ $a_1 = \sqrt 2 < 2$, and if $a_n < 2$ then $a_{n+1} = \sqrt{2 + a_n} < \sqrt 4 = 2$. Also every $a_n > 0$, being a square root of something positive.
+
+_Increasing._ Since $a_{n+1}^2 = 2 + a_n$,
+$$a_{n+1}^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) > 0,$$
+because $0 < a_n < 2$. Both terms are positive, so $a_{n+1} > a_n$.
+
+_So it converges_ by MCT, say $a_n \to L$, and $L \ge a_1 > 0$ by the Order Limit Theorem. To avoid needing anything about limits of square roots, I take limits in the squared recursion $a_{n+1}^2 = 2 + a_n$ instead. The ALT gives $L^2 = 2 + L$, i.e. $(L - 2)(L + 1) = 0$, and since $L > 0$, $L = 2$. $\blacksquare$
+
+| $n$          | 1        | 2        | 3        | 4        | 5        |
+| ------------ | -------- | -------- | -------- | -------- | -------- |
+| $a_n$        | 1.4142   | 1.8478   | 1.9616   | 1.9904   | 1.9976   |
+| $2 - a_n$    | 0.5858   | 0.1522   | 0.0384   | 0.0096   | 0.0024   |
+
+The gap to $2$ shrinks by roughly a factor of $4$ each time, and that's no accident: $4 - a_{n+1}^2 = 2 - a_n$ factors as $(2 - a_{n+1})(2 + a_{n+1}) = 2 - a_n$, so $2 - a_{n+1} = \frac{2 - a_n}{2 + a_{n+1}}$, and $2 + a_{n+1}$ is close to $4$.
+
 ### 1.2 Application: series with positive terms
 
 If every $a_k \ge 0$, the partial sums $s_n = a_1 + \cdots + a_n$ are increasing (each step adds something non-negative). So by MCT:
