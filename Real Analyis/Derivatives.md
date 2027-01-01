@@ -85,3 +85,36 @@ Every hypothesis matters:
 | $\lvert x \rvert$                     | $[-1, 1]$   | yes            | not differentiable at $0$  | $\pm 1$, never $0$        |
 | $x$ on $[0, 1)$, $f(1) = 0$           | $[0, 1]$    | yes            | not continuous at $1$      | $1$, never $0$            |
 | $x$                                   | $[0, 1]$    | no             | endpoints at different heights | $1$, never $0$        |
+
+## 4. The Mean Value Theorem
+
+Rolle's Theorem is the special case with a level chord. Tilt the picture and you get the general version.
+
+**Mean Value Theorem.** Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$. Then there is some $c \in (a, b)$ with
+$$f'(c) = \frac{f(b) - f(a)}{b - a}.$$
+
+Somewhere, the tangent line is parallel to the chord from $(a, f(a))$ to $(b, f(b))$. If I drive $100$ km in one hour, at some instant the speedometer read exactly $100$ km/h.
+
+_Proof._ Let $m = \frac{f(b) - f(a)}{b - a}$ be the slope of the chord, and subtract the chord from $f$:
+$$d(x) = f(x) - \big[f(a) + m(x - a)\big].$$
+Then $d(a) = 0$ and $d(b) = f(b) - f(a) - m(b - a) = 0$. The chord is a line, whose difference quotients all equal $m$, so $d$ is continuous on $[a, b]$ and differentiable on $(a, b)$ with $d'(x) = f'(x) - m$. Rolle (§3) gives $c \in (a, b)$ with $d'(c) = 0$, i.e. $f'(c) = m$. $\blacksquare$
+
+**Example: bounded slopes give uniform continuity.** If $|f'(x)| \le M$ on an interval $I$, then for $x < y$ in $I$ the MVT on $[x, y]$ gives a $c$ with
+$$|f(y) - f(x)| = |f'(c)|\,|y - x| \le M |y - x|.$$
+So $\delta = \frac{\varepsilon}{M}$ (any $\delta$ at all if $M = 0$) works everywhere at once ([Uniform Continuity §1](UniformContinuity.md)). Take $f(x) = \frac1x$: its difference quotient is $\frac{1/x - 1/c}{x - c} = -\frac{1}{xc} \to -\frac{1}{c^2}$. On $[1, \infty)$ that's at most $1$ in size, so $\left|\frac1x - \frac1y\right| \le |x - y|$ and $\frac1x$ is uniformly continuous there with $\delta = \varepsilon$.
+
+| $f$          | Domain          | $f'$                   | $f'$ bounded? | Uniformly continuous?         |
+| ------------ | --------------- | ---------------------- | ------------- | ----------------------------- |
+| $\frac1x$    | $[1, \infty)$   | $-\frac{1}{x^2}$       | yes, by $1$   | yes, $\delta = \varepsilon$   |
+| $\frac1x$    | $(0, 1]$        | $-\frac{1}{x^2}$       | no            | no                            |
+| $x^2$        | $\mathbb{R}$    | $2x$                   | no            | no                            |
+| $\sqrt x$    | $(0, 1]$        | $\frac{1}{2\sqrt x}$   | no            | yes, $\delta = \varepsilon^2$ |
+
+The last row is the catch: a bounded derivative is enough for uniform continuity, but not necessary. $\sqrt x$ gets vertical near $0$ and is uniformly continuous anyway ([Uniform Continuity §2](UniformContinuity.md)).
+
+## Summary
+
+- **Derivative:** $g'(c) = \lim_{x \to c} \frac{g(x) - g(c)}{x - c}$. Differentiable $\Rightarrow$ continuous, but not conversely: $|x|$ has a corner at $0$.
+- **Interior Extremum Theorem:** at an interior max or min where $f$ is differentiable, $f' = 0$. Not conversely: $x^3$ at $0$.
+- **Rolle:** continuous on $[a, b]$, differentiable on $(a, b)$, $f(a) = f(b)$ $\Rightarrow$ $f'(c) = 0$ somewhere inside. Between two roots of $f$ lies a root of $f'$.
+- **Mean Value Theorem:** $f'(c) = \frac{f(b) - f(a)}{b - a}$ for some $c \in (a, b)$. Proof: subtract the chord and apply Rolle. So $|f'| \le M$ gives $|f(x) - f(y)| \le M|x - y|$.
