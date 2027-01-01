@@ -30,3 +30,32 @@ a contradiction. $\blacksquare$
 | $\frac{\lvert x \rvert}{x}$      | $-1$   | $-1$    | $1$    | $1$   |
 
 However far I zoom in on the origin, the graph stays a "V": slope $-1$ on the left, $+1$ on the right, and no single tangent line. So differentiable $\Rightarrow$ continuous, but not the other way round.
+
+## 2. The Interior Extremum Theorem
+
+The Extreme Value Theorem says a continuous function on $[a, b]$ has a maximum ([Extreme Value Theorem §2](ExtremeValueTheorem.md)), but not **where**. Derivatives narrow it down.
+
+**Interior Extremum Theorem.** Let $f$ be differentiable on an open interval $(a, b)$. If $f$ attains a maximum at some $c \in (a, b)$, meaning $f(c) \ge f(x)$ for all $x \in (a, b)$, then $f'(c) = 0$. The same holds for a minimum.
+
+_Proof._ Because $c$ is inside $(a, b)$, I can approach it from both sides. If $x_n \to c$ with $x_n \neq c$, then the difference quotients at $x_n$ tend to $f'(c)$ (given $\varepsilon$, take the $\delta$ from the definition; eventually $0 < |x_n - c| < \delta$).
+
+_From the right:_ take $x_n = c + \frac{b - c}{n + 1}$, so $c < x_n < b$. Then $f(x_n) - f(c) \le 0$ and $x_n - c > 0$, so every quotient $\frac{f(x_n) - f(c)}{x_n - c}$ is $\le 0$, and by the Order Limit Theorem ([Sequences and Series §3](SequencesAndSeries.md)), $f'(c) \le 0$.
+
+_From the left:_ take $x_n = c - \frac{c - a}{n + 1}$. Now the numerator is $\le 0$ and the denominator is $< 0$, so every quotient is $\ge 0$, and $f'(c) \ge 0$.
+
+So $f'(c) = 0$. For a minimum, apply this to $-f$. $\blacksquare$
+
+The picture: at the top of a hill, chords to the right slope down and chords to the left slope up. The tangent is squeezed between them, so it has to be flat.
+
+**Example: $f(x) = x(1 - x)$ on $[0, 1]$.** Its difference quotient is
+$$\frac{f(x) - f(c)}{x - c} = \frac{(x - c) - (x^2 - c^2)}{x - c} = 1 - (x + c) \to 1 - 2c,$$
+so $f'(c) = 1 - 2c$. The maximum $\frac14$ is at the interior point $\frac12$, and sure enough $f'\left(\frac12\right) = 0$. The minimum $0$ is at the endpoints, where $f'(0) = 1$ and $f'(1) = -1$: the theorem says nothing there, since I can only approach an endpoint from one side.
+
+| Function and point     | Extremum? | Interior? | Derivative       |
+| ---------------------- | --------- | --------- | ---------------- |
+| $x(1 - x)$ at $\frac12$ | max      | yes       | $0$              |
+| $x(1 - x)$ at $0$       | min      | no        | $1$              |
+| $\lvert x \rvert$ at $0$ | min     | yes       | doesn't exist (§1) |
+| $x^3$ at $0$            | neither  | yes       | $0$              |
+
+The last row is the converse failing: $\frac{x^3 - 0}{x - 0} = x^2 \to 0$, so $(x^3)'(0) = 0$, but $x^3$ is negative to the left of $0$ and positive to the right. So the maximum of a continuous $f$ on $[a, b]$ can only be at an endpoint, at a point where $f' = 0$, or at a point where $f'$ doesn't exist. (The proof only ever used differentiability at $c$ itself, so this works even if $f$ misbehaves elsewhere.)
