@@ -128,3 +128,22 @@ $$\frac{a_{n+1}}{a_n} = \frac{n+1}{2^{n+1}} \cdot \frac{2^n}{n} = \frac{n+1}{2n}
 This is exactly why the proof needs the slack $r'$: the ratios are all **above** $\frac12$, and the very first one is $1$. But from $n = 2$ on they're all $\le 0.75$, so (taking $r' = 0.75$) the tail is beaten by a geometric series with ratio $0.75$, and the first few terms don't matter.
 
 **When $r = 1$, the test says nothing.** For $\sum \frac1n$ the ratio is $\frac{n}{n+1} \to 1$, and for $\sum \frac{1}{n^2}$ it's $\frac{n^2}{(n+1)^2} \to 1$. Same $r$, but the first diverges and the second converges. Every $p$-series lands on $r = 1$, so for those I still need condensation (§2).
+
+## Summary
+
+- **Alternating Series Test:** if $(a_n)$ decreases to $0$, then $\sum (-1)^{n+1} a_n$ converges. The even and odd partial sums squeeze the limit from both sides. "Decreasing" can't be dropped: $1 - 1 + \frac12 - \frac14 + \frac13 - \frac19 + \cdots$ diverges.
+- **Cauchy Condensation Test:** for decreasing $b_n \ge 0$, $\sum b_n$ converges iff $\sum 2^k b_{2^k}$ does. This gives the $p$-series: $\sum \frac{1}{n^p}$ converges iff $p > 1$.
+- Condensing peels off one logarithm: $\sum \frac{1}{n \ln n}$ diverges but $\sum \frac{1}{n (\ln n)^2}$ converges, so there's no sharp boundary between convergent and divergent decay rates.
+- **Ratio Test:** if $\left|\frac{a_{n+1}}{a_n}\right| \to r$, then $r < 1$ gives absolute convergence and $r > 1$ gives divergence. At $r = 1$ it says nothing (every $p$-series lands there).
+
+Which test to reach for first:
+
+| The terms look like                          | Try                      | Example                            |
+| -------------------------------------------- | ------------------------ | ---------------------------------- |
+| don't tend to $0$                            | divergence test          | $\sum \frac{n}{n + 1}$             |
+| signs alternate, sizes shrink to $0$         | Alternating Series Test  | $\sum \frac{(-1)^{n+1}}{n}$        |
+| positive, decreasing, powers and logs of $n$ | condensation             | $\sum \frac{1}{n \ln n}$           |
+| built from $c^n$ and $n!$                    | Ratio Test               | $\sum \frac{n}{2^n}$               |
+| smaller than something known                 | Comparison Test          | $\sum \frac{1}{n^2 + 1}$           |
+
+The divergence test and the Comparison Test live in [Sequences and Series §5](SequencesAndSeries.md) and [Cauchy Sequences §3.2](CauchySequences.md).
