@@ -59,3 +59,29 @@ so $f'(c) = 1 - 2c$. The maximum $\frac14$ is at the interior point $\frac12$, a
 | $x^3$ at $0$            | neither  | yes       | $0$              |
 
 The last row is the converse failing: $\frac{x^3 - 0}{x - 0} = x^2 \to 0$, so $(x^3)'(0) = 0$, but $x^3$ is negative to the left of $0$ and positive to the right. So the maximum of a continuous $f$ on $[a, b]$ can only be at an endpoint, at a point where $f' = 0$, or at a point where $f'$ doesn't exist. (The proof only ever used differentiability at $c$ itself, so this works even if $f$ misbehaves elsewhere.)
+
+## 3. Rolle's Theorem
+
+**Rolle's Theorem.** Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$, with $f(a) = f(b)$. Then there is some $c \in (a, b)$ with $f'(c) = 0$.
+
+The picture: if I start and finish at the same height, somewhere in between I'm at a flat spot, at the top of a bump or the bottom of a dip.
+
+_Proof._ $[a, b]$ is compact, so by the Extreme Value Theorem $f$ attains a maximum $M$ and a minimum $m$ on $[a, b]$.
+
+- If both are attained only at the endpoints, then $M = m = f(a)$, because $f(a) = f(b)$. So $f$ is constant on $[a, b]$, every difference quotient is $0$, and $f'(c) = 0$ for every $c \in (a, b)$.
+- Otherwise one of them is attained at some $c \in (a, b)$. It's a maximum (or minimum) over all of $[a, b]$, so in particular over $(a, b)$, and the Interior Extremum Theorem (§2) gives $f'(c) = 0$. $\blacksquare$
+
+**Example: $p(x) = x^3 + x - 1$ has exactly one real root.** The IVT already found a root in $(0, 1)$ ([Intermediate Value Theorem §1](IntermediateValueTheorem.md)). There I got uniqueness from $x^3 + x$ being increasing; Rolle gives a different route. The derivative is
+$$\frac{p(x) - p(c)}{x - c} = \frac{x^3 - c^3}{x - c} + \frac{x - c}{x - c} = x^2 + xc + c^2 + 1 \to 3c^2 + 1.$$
+
+_Proof._ Suppose $p(r) = p(s) = 0$ with $r < s$. Polynomials are continuous and differentiable everywhere, so Rolle on $[r, s]$ gives $c$ with $p'(c) = 3c^2 + 1 = 0$. But $3c^2 + 1 \ge 1$. Contradiction, so there's at most one root, and the IVT says there's at least one. $\blacksquare$
+
+The general lesson: **between any two roots of $f$ there's a root of $f'$**. So if $f'$ is never $0$, then $f$ has at most one root.
+
+Every hypothesis matters:
+
+| $f$                                   | Interval    | $f(a) = f(b)$? | What fails                 | $f'$ on $(a, b)$          |
+| ------------------------------------- | ----------- | -------------- | -------------------------- | ------------------------- |
+| $\lvert x \rvert$                     | $[-1, 1]$   | yes            | not differentiable at $0$  | $\pm 1$, never $0$        |
+| $x$ on $[0, 1)$, $f(1) = 0$           | $[0, 1]$    | yes            | not continuous at $1$      | $1$, never $0$            |
+| $x$                                   | $[0, 1]$    | no             | endpoints at different heights | $1$, never $0$        |
