@@ -53,6 +53,23 @@ The picture: as $x \to 0^+$ the graph does full oscillations from $1$ down to $-
 
 So any interval touching $0$, however tiny, already contains **every** value in $[-1, 1]$. That's why $f$ can't skip anything, and also why it can't settle down to $f(0)$, or to any other value. Continuity is strictly stronger than the intermediate value property.
 
+### 1.2 No continuous path through the rationals only
+
+Here's a fun consequence: a continuous function can't get from one value to another while staying rational the whole time.
+
+**Claim.** If $f : [a, b] \to \mathbb{R}$ is continuous and $f(x) \in \mathbb{Q}$ for every $x$, then $f$ is constant.
+
+_Proof._ Suppose not, so $f(x) \neq f(y)$ for some $a \le x < y \le b$. The irrationals are dense ([The Real Numbers §4.4](TheRealNumbers.md)), so there's an irrational $t$ strictly between $f(x)$ and $f(y)$. Now $f$ is continuous on $[x, y]$, so the IVT (§1) gives $c \in (x, y)$ with $f(c) = t \notin \mathbb{Q}$. Contradiction. $\blacksquare$
+
+Moving continuously from one rational to another, I'd have to sweep past every irrational in between, and there's always one. The same argument (with a non-integer between two integers) shows a continuous integer-valued function on an interval is constant. Both hypotheses are needed:
+
+| $f$                                          | Domain                  | Values          | Why it isn't constant        |
+| -------------------------------------------- | ----------------------- | --------------- | ---------------------------- |
+| $\lfloor x \rfloor$                          | $[0, 2]$                | $\{0, 1, 2\}$   | jumps at $1$ and $2$         |
+| $0$ on $[0, 1]$, $1$ on $[2, 3]$             | $[0, 1] \cup [2, 3]$    | $\{0, 1\}$      | the domain has a gap         |
+
+The second one is continuous at every point of its domain (near each point it's locally constant), so what breaks is that the domain isn't an interval: the IVT needs all of $[x, y]$ to be in the domain, and here $[1, 2]$ isn't.
+
 ## 2. Application: a fixed point theorem
 
 A **fixed point** of $f$ is a point $c$ with $f(c) = c$: the function leaves it where it is. The IVT says a fixed point is forced to exist in a very natural situation.
@@ -80,4 +97,5 @@ Both hypotheses matter. On the open interval, $f(x) = \frac x2$ maps $(0, 1)$ in
 - **IVT:** a continuous $f$ on $[a, b]$ takes every value strictly between $f(a)$ and $f(b)$. The proof takes $c = \sup\{x : f(x) \le L\}$, so it relies on completeness and fails over $\mathbb{Q}$.
 - Sign changes trap roots, and bisection hunts them down.
 - The converse fails: $\sin(1/x)$ (with $f(0) = 0$) never skips a value but isn't continuous at $0$.
+- A continuous rational-valued function on an interval is constant: otherwise it would have to pass through an irrational.
 - **Fixed points:** every continuous $f : [0, 1] \to [0, 1]$ has one (apply the IVT to $f(x) - x$). Closed endpoints and continuity are both needed.
