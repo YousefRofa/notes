@@ -106,11 +106,24 @@ It's the Bolzano–Weierstrass bisection again ([Monotone Sequences and Subseque
 $$\left(-\tfrac{1}{10}, \tfrac{1}{10}\right) \cup \left(\tfrac{1}{11}, 2\right) = \left(-\tfrac{1}{10}, 2\right) \supseteq [0, 1].$$
 In $(0, 1)$ the people near $0$ needed ever more umbrellas. Once $0$ itself is in the set, it needs an umbrella of its own, and since that umbrella is open it shelters a whole neighbourhood $\left[0, \frac{1}{10}\right)$, so two umbrellas do the whole job.
 
-The converse holds too (for bounded: the cover $(-n, n)$, $n \in \mathbb{N}$, must have a finite subcover, so $K \subseteq (-N, N)$; closed takes a little more work). So in $\mathbb{R}$ all three versions agree: every sequence has a subsequence converging in $K$ $\iff$ closed and bounded $\iff$ every open cover has a finite subcover.
+The converse holds too, and the proof is a nice use of the "umbrellas that stop short" picture.
+
+**Theorem.** If every open cover of $K \subseteq \mathbb{R}$ has a finite subcover, then $K$ is closed and bounded.
+
+_Proof._ _Bounded:_ the sets $(-n, n)$, $n \in \mathbb{N}$, cover all of $\mathbb{R}$, so they cover $K$. They're nested, so a finite subcover is just one of them, $(-N, N)$, and $K \subseteq (-N, N)$.
+
+_Closed:_ let $x$ be a limit point of $K$, and suppose $x \notin K$. For each $n$ let
+$$O_n = \left\{ y : |y - x| > \tfrac1n \right\} = \left(-\infty,\ x - \tfrac1n\right) \cup \left(x + \tfrac1n,\ \infty\right),$$
+which is open. Every $y \in K$ has $y \neq x$, so $|y - x| > \frac1n$ for some $n$ (Archimedean property, [The Real Numbers §4.2](TheRealNumbers.md)). So the $O_n$ cover $K$. They're nested, $O_1 \subseteq O_2 \subseteq \cdots$, so a finite subcover is a single $O_N$, and $K \subseteq O_N$: no point of $K$ is within $\frac1N$ of $x$. But $x$ is a limit point, so $V_{1/N}(x)$ contains a point of $K$ other than $x$. Contradiction, so $x \in K$. $\blacksquare$
+
+The umbrellas $O_n$ fan out around the missing point $x$, each stopping a distance $\frac1n$ short of it. Since points of $K$ crowd in on $x$, no finite number of umbrellas can reach all of them. With $K = (0, 1)$ and $x = 0$, the $O_n$ restricted to $(0, 1)$ are $\left(\frac1n, 1\right)$, exactly the bad cover from §3.
+
+So in $\mathbb{R}$ all three versions agree: every sequence has a subsequence converging in $K$ $\iff$ closed and bounded $\iff$ every open cover has a finite subcover.
 
 ## Summary
 
 - **Compact:** every sequence in $K$ has a subsequence converging to a point of $K$.
 - It rules out escaping to infinity (bounded) and escaping through the edge (closed).
 - **Heine–Borel:** closed and bounded $\Rightarrow$ every open cover has a finite subcover (bisect to find the trouble spot, then one open set swallows a tiny interval around it). $(0, 1)$ fails this with the cover $\left(\frac1n, 1\right)$.
+- **Converse:** if every open cover has a finite subcover, then $K$ is closed and bounded. For closedness, the umbrellas $\{y : |y - x| > \frac1n\}$ around a missing limit point $x$ never finish the job.
 - In $\mathbb{R}$: compact $\iff$ closed and bounded. So $[a, b]$, finite sets and the Cantor set are compact; $(0, 1]$, $[0, \infty)$ and $\mathbb{Q} \cap [0, 1]$ are not.
